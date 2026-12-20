@@ -2,39 +2,39 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{const t=localStorage.getItem('pd_theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wellora Profit Desk</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-/* Premium dashboard look: deep ink background with soft colour glows, layered cards with a light top edge,
-   Plus Jakarta Sans for headings and Inter for numbers and text. Sidebar on desktop, scrolling tab bar on phones. */
+/* Health and wellness look: calm sage and off-white, soft corners, one friendly typeface, plain labels. */
 :root{
-  --bg:#f1f3fa; --glow1:rgba(99,102,241,.10); --glow2:rgba(16,185,129,.07);
-  --surface:#ffffff; --surface-2:#f6f7fc; --fg:#0f1530; --muted:#69728f; --line:#e5e8f2; --line-strong:#d3d9ea; --field:#f4f5fb;
-  --accent:#4357e2; --accent-2:#6a5cf0; --accent-soft:#eaedff; --accent-fg:#ffffff;
-  --good:#0b8a5d; --good-bg:#e4f6ee; --bad:#d03a30; --bad-bg:#fdecea; --warn:#a35f00; --warn-bg:#fff2d9;
-  --bar:#bcc4df;
-  --shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(15,21,48,.05),0 14px 34px -16px rgba(15,21,48,.14);
-  --display:'Plus Jakarta Sans','Inter',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+  --bg:#f4f7f3; --glow1:rgba(90,160,125,.10); --glow2:rgba(214,188,140,.10);
+  --surface:#ffffff; --surface-2:#f6f9f6; --fg:#1d2b25; --muted:#66756e; --line:#e2e9e3; --line-strong:#cedad1; --field:#f4f7f4;
+  --accent:#2f7a5f; --accent-2:#5aa68a; --accent-soft:#e3f1ea; --accent-fg:#ffffff;
+  --good:#1f8a5b; --good-bg:#e4f4ea; --bad:#bd4740; --bad-bg:#fbeae8; --warn:#996515; --warn-bg:#fbf0da;
+  --bar:#c3cec6;
+  --shadow:0 1px 2px rgba(29,43,37,.04),0 10px 28px -20px rgba(29,43,37,.22);
+  --display:'Plus Jakarta Sans',system-ui,sans-serif; --label:'Plus Jakarta Sans',system-ui,sans-serif; --body:'Plus Jakarta Sans',system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#070a15; --glow1:rgba(99,102,241,.20); --glow2:rgba(16,185,129,.08);
-  --surface:#10152e; --surface-2:#0c1026; --fg:#eceffb; --muted:#97a0c3; --line:#1e2644; --line-strong:#2b355d; --field:#0a0e22;
-  --accent:#8c9cff; --accent-2:#a592ff; --accent-soft:#1a2147; --accent-fg:#070a15;
-  --good:#4ad8a3; --good-bg:#0d2c26; --bad:#ff8a7e; --bad-bg:#331619; --warn:#f4b061; --warn-bg:#32260f;
-  --bar:#46517f;
-  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 16px 40px -18px rgba(0,0,0,.7);
+  --bg:#101613; --glow1:rgba(90,166,138,.10); --glow2:rgba(214,188,140,.05);
+  --surface:#18201c; --surface-2:#141b18; --fg:#e8efea; --muted:#93a39a; --line:#26312b; --line-strong:#35433b; --field:#121915;
+  --accent:#6cc4a1; --accent-2:#8fd6ba; --accent-soft:#1c3129; --accent-fg:#0e1713;
+  --good:#5fd39b; --good-bg:#16302a; --bad:#ef8a80; --bad-bg:#37201e; --warn:#e6b45c; --warn-bg:#352a16;
+  --bar:#3b4a42; --shadow:0 12px 30px -22px rgba(0,0,0,.8);
   color-scheme:dark}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
 ::selection{background:var(--accent);color:var(--accent-fg)}
 body{margin:0;color:var(--fg);font:14px/1.55 var(--body);letter-spacing:-.006em;-webkit-font-smoothing:antialiased;
   background-color:var(--bg);
-  background-image:radial-gradient(900px 520px at 6% -8%,var(--glow1),transparent 62%),radial-gradient(760px 480px at 100% 0%,var(--glow2),transparent 58%);
+  background-image:radial-gradient(900px 520px at 18% -10%,var(--glow1),transparent 62%),radial-gradient(760px 480px at 100% 0%,var(--glow2),transparent 58%);
   background-attachment:fixed}
+h1,h2,.brand b{font-family:var(--display)}
 a{color:var(--accent)}
 
 /* shell */
@@ -43,13 +43,15 @@ a{color:var(--accent)}
   border-right:1px solid var(--line);padding:22px 14px 18px;display:flex;flex-direction:column;overflow-y:auto}
 .brand{display:flex;align-items:center;gap:12px;padding:0 10px 20px}
 .brand img{width:36px;height:36px;border-radius:11px;flex:none;box-shadow:0 6px 18px -6px color-mix(in srgb,var(--accent) 70%,transparent),0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
-.brand b{display:block;font:800 16px/1.1 var(--display);letter-spacing:-.025em}
-.brand span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
-nav .grp{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);opacity:.85;padding:20px 12px 7px}
-nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:11px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px;transition:background .15s,color .15s}
+.brand b{display:block;font:800 17px/1.15 var(--display);letter-spacing:-.02em}
+.brand span{display:block;font:500 12px/1.2 var(--label);color:var(--muted);margin-top:2px}
+nav .grp{font:600 11px var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);opacity:.85;padding:20px 12px 7px}
+nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px;transition:background .15s,color .15s}
 nav a svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 nav a:hover{background:color-mix(in srgb,var(--fg) 5%,transparent);color:var(--fg)}
-nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 20%,transparent)}
+nav a{position:relative}
+nav a.on{background:var(--accent-soft);color:var(--fg);font-weight:700}
+nav a.on svg{color:var(--accent)}
 .side-foot{margin-top:auto;padding:18px 6px 0}
 .chips{display:grid;gap:8px;margin-bottom:14px}
 .chip{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2);font-size:12.5px;font-weight:500}
@@ -57,7 +59,7 @@ nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600;box-s
 .foot-note{font-size:11.5px;color:var(--muted);padding:0 4px}
 .main{padding:34px 40px 80px;max-width:1360px;width:100%;min-width:0}
 .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;margin-bottom:28px}
-.page-head h1{font:800 30px/1.1 var(--display);letter-spacing:-.035em;margin:0}
+.page-head h1{font:800 28px/1.15 var(--display);letter-spacing:-.025em;margin:0}
 .page-head p{margin:7px 0 0;color:var(--muted);font-size:14.5px}
 .ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .sync-note{font-size:12.5px;color:var(--muted)}
@@ -100,15 +102,14 @@ td select{height:30px;padding:0 8px;font-size:13px;border-radius:8px}
 .card{overflow-x:auto}
 .card > table th,.card > table td{padding:10px 12px}
 .card + .card,.card + .toolbar,.toolbar + .card{margin-top:22px}
-.sect{display:flex;align-items:center;gap:12px;font:700 11.5px var(--display);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:34px 0 14px}
-.sect::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.sect{display:flex;align-items:center;gap:12px;font:700 16px var(--display);color:var(--fg);margin:30px 0 12px}
 .sect:first-child{margin-top:0}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:0}
 .kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .kpi{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);min-width:0;overflow:hidden}
-.kpi .k{font-size:13px;color:var(--muted);font-weight:500}
-.kpi .v{font:700 28px/1.1 var(--body);margin-top:10px;font-variant-numeric:tabular-nums;letter-spacing:-.04em;overflow-wrap:anywhere}
+.kpi .k{font:600 13px var(--label);color:var(--muted)}
+.kpi .v{font:700 30px/1.1 var(--display);margin-top:10px;font-variant-numeric:tabular-nums;letter-spacing:-.01em;overflow-wrap:anywhere}
 .kpi .v .cur{font-weight:500;font-size:.68em;opacity:.55;margin-right:2px;vertical-align:.18em;letter-spacing:0}
 .kpi .n{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.55}
 .kpi.big .v{font-size:42px}
@@ -125,6 +126,43 @@ td select{height:30px;padding:0 8px;font-size:13px;border-radius:8px}
 .card .kpi.good{background:var(--good-bg)}.card .kpi.bad{background:var(--bad-bg)}
 .two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px}
 .three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+
+/* Home */
+.verdict{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:18px;padding:24px 28px;box-shadow:var(--shadow)}
+.verdict.good{border-left-color:var(--good)}.verdict.bad{border-left-color:var(--bad)}.verdict.wait{border-left-color:var(--warn)}
+.verdict h2{font:800 24px/1.25 var(--display);letter-spacing:-.02em;margin:0}
+.verdict p{margin:6px 0 0;color:var(--muted)}
+.verdict .foot{font-size:13px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.stat span{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.stat b{display:block;font:800 26px/1.2 var(--display);letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+h3.h{font:700 16px var(--display);margin:30px 0 12px}
+.todo{padding:6px 20px}
+.todo .item{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.todo .item:last-child{border-bottom:0}
+.todo i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:var(--accent-soft);color:var(--accent)}
+.todo i.bad{background:var(--bad-bg);color:var(--bad)}.todo i.warn{background:var(--warn-bg);color:var(--warn)}
+.todo .item div{flex:1;min-width:0}
+.todo b{display:block}.todo span{display:block;font-size:13px;color:var(--muted)}
+.todo a.go{flex:none;text-decoration:none;font-weight:600;font-size:13px;border:1px solid var(--line-strong);border-radius:99px;padding:7px 14px;white-space:nowrap}
+.todo a.go:hover{background:var(--accent-soft);border-color:var(--accent)}
+td .sub{font-size:12px;color:var(--muted);font-weight:400}
+.tagv{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:700;background:var(--field);color:var(--muted)}
+.tagv.good{background:var(--good-bg);color:var(--good)}.tagv.bad{background:var(--bad-bg);color:var(--bad)}.tagv.warn{background:var(--warn-bg);color:var(--warn)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.step{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--bar);border-radius:14px;padding:14px 16px}
+.step b{display:block;font:800 24px/1.1 var(--display)}.step span{font-size:13px;color:var(--muted)}
+.step.s0{border-top-color:var(--warn)}.step.s1{border-top-color:var(--accent-2)}.step.s2{border-top-color:var(--good)}.step.s3{border-top-color:var(--bad)}
+details.more{margin-top:30px}
+details.more > summary{cursor:pointer;font-weight:700;color:var(--accent);padding:10px 0}
+details.more > .two,details.more > .card{margin-top:18px}
+.subtabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-10px 0 22px;flex-wrap:wrap}
+.subtabs a{padding:9px 16px;text-decoration:none;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px}
+.subtabs a.on{color:var(--fg);border-bottom-color:var(--accent)}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.verdict{padding:18px}.todo .item{flex-wrap:wrap}}
 
 /* tables */
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:13px}
@@ -187,26 +225,120 @@ code{background:var(--field);border:1px solid var(--line);border-radius:6px;padd
   .showing{margin-left:0;width:100%}
 }
 @media (max-width:640px){.kpis,.kpis.k2,.kpis.k3{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:minmax(0,1fr)}.kpi.big .v{font-size:36px}}
+
+/* ===== Premium layer: deep-green rail, quiet surfaces, large numbers, phone-first ===== */
+:root{--bg:#f5f6f3; --surface:#ffffff; --surface-2:#f8f9f7; --fg:#101a15; --muted:#5f6d66; --line:#e6e9e4; --line-strong:#d3d9d2; --field:#f5f7f4;
+  --accent:#0f6e50; --accent-2:#3f9c7d; --accent-soft:#e4f1eb; --accent-fg:#ffffff;
+  --good:#0f7a50; --good-bg:#e6f4ec; --bad:#b53d35; --bad-bg:#fbebe9; --warn:#8d5b0c; --warn-bg:#fbf1da; --bar:#c6cfc8;
+  --s1:#0f7a5a; --s2:#c2691b; --side:#10201a; --shadow:0 1px 2px rgba(16,26,21,.04),0 16px 36px -28px rgba(16,26,21,.28); color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0c110f; --surface:#141c18; --surface-2:#18221d; --fg:#eaf1ed; --muted:#93a49b; --line:#233029; --line-strong:#32433a; --field:#101814;
+  --accent:#3fbf94; --accent-2:#7ad9b6; --accent-soft:#163229; --accent-fg:#06130e;
+  --good:#52cf96; --good-bg:#12302a; --bad:#f0867c; --bad-bg:#361d1b; --warn:#e3b257; --warn-bg:#332914; --bar:#384a41;
+  --s1:#1fa57a; --s2:#cf7a2e; --side:#0a0f0d; --shadow:0 1px 0 rgba(255,255,255,.02),0 18px 40px -28px rgba(0,0,0,.9); color-scheme:dark}}
+:root[data-theme=light]{--bg:#f5f6f3; --surface:#ffffff; --surface-2:#f8f9f7; --fg:#101a15; --muted:#5f6d66; --line:#e6e9e4; --line-strong:#d3d9d2; --field:#f5f7f4;
+  --accent:#0f6e50; --accent-2:#3f9c7d; --accent-soft:#e4f1eb; --accent-fg:#ffffff;
+  --good:#0f7a50; --good-bg:#e6f4ec; --bad:#b53d35; --bad-bg:#fbebe9; --warn:#8d5b0c; --warn-bg:#fbf1da; --bar:#c6cfc8;
+  --s1:#0f7a5a; --s2:#c2691b; --side:#10201a; --shadow:0 1px 2px rgba(16,26,21,.04),0 16px 36px -28px rgba(16,26,21,.28); color-scheme:light}
+:root[data-theme=dark]{--bg:#0c110f; --surface:#141c18; --surface-2:#18221d; --fg:#eaf1ed; --muted:#93a49b; --line:#233029; --line-strong:#32433a; --field:#101814;
+  --accent:#3fbf94; --accent-2:#7ad9b6; --accent-soft:#163229; --accent-fg:#06130e;
+  --good:#52cf96; --good-bg:#12302a; --bad:#f0867c; --bad-bg:#361d1b; --warn:#e3b257; --warn-bg:#332914; --bar:#384a41;
+  --s1:#1fa57a; --s2:#cf7a2e; --side:#0a0f0d; --shadow:0 1px 0 rgba(255,255,255,.02),0 18px 40px -28px rgba(0,0,0,.9); color-scheme:dark}
+body{background:var(--bg)}
+.side{background:var(--side);border-right:0;color:#e9f2ed;backdrop-filter:none;-webkit-backdrop-filter:none}
+.side .brand b{color:#fff}.side .brand span,.side .foot-note{color:#8fa89c}
+.side nav a{color:#a9bfb4}.side nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.side nav a.on{background:rgba(255,255,255,.1);color:#fff}.side nav a.on svg{color:#6fd8b2}
+.side .chip{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);color:#dcebe3}.side .chip small{color:#8fa89c}
+.main{max-width:1280px;margin:0 auto;padding:28px 36px 90px}
+.page-head{margin-bottom:22px}.page-head h1{font-size:30px;letter-spacing:-.035em}
+.card,.kpi{border-radius:18px}
+.card{padding:22px 24px}
+#themebtn{width:37px;padding:0;display:grid;place-items:center;font-size:15px}
+.subtabs{border:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;display:inline-flex;margin:0 0 22px;max-width:100%;overflow-x:auto;flex-wrap:nowrap}
+.subtabs[hidden]{display:none}
+.subtabs a{border:0;border-radius:9px;padding:7px 14px;white-space:nowrap;margin:0}
+.subtabs a.on{background:var(--accent-soft)}
+button.primary{background:var(--accent);border-color:var(--accent);box-shadow:none}
+.seg button.on{box-shadow:none}
+
+/* Home */
+.hero{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.6fr);gap:0;padding:0;overflow:hidden}
+.hero-l{padding:28px;display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--line)}
+.hero-r{padding:24px 24px 14px;min-width:0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.figure{font:800 52px/1 var(--display);letter-spacing:-.045em;overflow-wrap:anywhere}
+.figure.good{color:var(--good)}.figure.bad{color:var(--bad)}
+.hero-l p{margin:0;color:var(--muted)}
+.hero-l .split{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.split span{display:block;font-size:12px;color:var(--muted)}.split b{font:700 19px/1.3 var(--display)}
+.chart-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.chart-h h2{margin:0}
+.key{display:flex;gap:16px;font-size:12.5px;color:var(--muted)}
+.key i{display:inline-block;width:18px;border-top:3px solid var(--s1);vertical-align:middle;margin-right:7px}
+.key i.d{border-top:3px dashed var(--s2)}
+.plot{position:relative;touch-action:pan-y}.plot svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;top:4px;pointer-events:none;background:var(--fg);color:var(--bg);border-radius:10px;padding:8px 11px;font-size:12px;white-space:nowrap;line-height:1.6;z-index:2}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);min-width:0}
+.tile > span{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.tile b{display:block;font:800 28px/1.2 var(--display);letter-spacing:-.03em;margin:6px 0 4px;overflow-wrap:anywhere}
+.tile em{font-style:normal;font-size:12px;color:var(--muted)}
+.delta{display:inline-block;font-weight:700;border-radius:99px;padding:1px 8px;margin-right:6px;background:var(--field)}
+.delta.up{background:var(--good-bg);color:var(--good)}.delta.down{background:var(--bad-bg);color:var(--bad)}
+.tile .spark{width:calc(100% + 40px);margin:12px -20px -18px;height:36px;border-radius:0 0 18px 18px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.duo > .card{margin:0}
+.bars{display:grid;gap:13px}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:13.5px}
+.bar-row b{font-variant-numeric:tabular-nums}
+.bar-row .track{grid-column:1/-1;height:8px;border-radius:99px;background:var(--field);overflow:hidden}
+.bar-row .track i{display:block;height:100%;border-radius:99px;background:var(--bar)}
+.bar-row.total{border-top:1px solid var(--line);padding-top:12px;font-weight:700}
+.bar-row.good .track i,.bar-row.total.good .track i{background:var(--good)}.bar-row.bad .track i{background:var(--bad)}.bar-row.sales .track i{background:var(--s1)}
+
+@media (max-width:1100px){.hero{grid-template-columns:minmax(0,1fr)}.hero-l{border-right:0;border-bottom:1px solid var(--line)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){
+  .side{position:static;background:var(--side);padding:12px 16px;overflow:visible;display:block;border:0}
+  .side .brand{padding:0}.side .brand span{display:block}
+  .side nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:var(--side);padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08)}
+  .side nav a{flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;border-radius:10px;justify-content:center}
+  .main{padding:18px 14px 110px}
+  .ctrl{width:100%}.ctrl select{flex:1;min-width:0}
+}
+@media (max-width:640px){
+  .page-head h1{font-size:25px}.page-head p{font-size:13px}
+  button,select,input{min-height:42px}.seg button{min-height:36px}
+  input,select{font-size:16px}
+  .seg{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%}.seg button{white-space:nowrap}
+  .range-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+  .range-pick > *{min-width:0}.range-pick label{flex-direction:column;align-items:stretch;gap:4px}.range-pick input{width:100%;font-size:14px;padding:0 8px}
+  .range-pick button{grid-column:1/-1}
+  .sync-note{width:100%}
+  .seg button{padding:0 11px}
+  .figure{font-size:42px}.hero-l,.hero-r{padding:20px 18px}
+  .tiles{gap:10px}.tile{padding:14px}.tile b{font-size:22px}.tile .spark{width:calc(100% + 28px);margin:10px -14px -14px}
+  .card{padding:18px 16px}
+  /* tables become stacked cards */
+  table.stack thead{display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{display:flex;justify-content:flex-end;align-items:baseline;gap:14px;border:0;padding:4px 0;text-align:right;white-space:normal;background:none!important}
+  table.stack td:empty{display:none}
+  table.stack td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:600;text-align:left;flex:none;margin-right:auto}
+}
 </style>
 </head>
 <body>
 <div class="app">
   <aside class="side">
-    <div class="brand"><img src="/favicon.svg" alt=""><div><b>Profit Desk</b><span>Wellora</span></div></div>
+    <div class="brand"><img src="/favicon.svg" alt=""><div><b>Wellora Vital</b><span>Health and wellness</span></div></div>
     <nav id="tabs" aria-label="Main">
-      <a href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9zm0 7h6v-4H4v4zm10 0h6v-9h-6v9zm0-16v4h6V4h-6z"/></svg>Overview</a>
-      <div class="grp">Sales</div>
+      <a href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9zm0 7h6v-4H4v4zm10 0h6v-9h-6v9zm0-16v4h6V4h-6z"/></svg>Home</a>
       <a href="#orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg>Orders</a>
-      <a href="#tracking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>Live tracking</a>
       <a href="#products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg>Products</a>
-      <a href="#risk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Risk check</a>
-      <div class="grp">Marketing</div>
-      <a href="#meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Meta Ads</a>
-      <div class="grp">Money</div>
-      <a href="#bank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Bank</a>
-      <a href="#supplier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Supplier</a>
-      <div class="grp">Tools</div>
-      <a href="#calculator"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>Calculator</a>
+      <a href="#meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Ads</a>
+      <a href="#bank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Money</a>
       <a href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Settings</a>
     </nav>
     <div class="side-foot">
@@ -219,7 +351,7 @@ code{background:var(--field);border:1px solid var(--line);border-radius:6px;padd
   </aside>
   <main class="main">
     <header class="page-head">
-      <div><h1 id="ptitle">Overview</h1><p id="psub"></p></div>
+      <div><h1 id="ptitle">Home</h1><p id="psub"></p></div>
       <div class="ctrl">
         <span class="sync-note" id="syncnote"></span>
         <select id="prod" aria-label="Product" title="Show one product or all products"></select>
@@ -227,9 +359,11 @@ code{background:var(--field);border:1px solid var(--line);border-radius:6px;padd
           <option value="1">Today</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option>
           <option value="90">Last 90 days</option><option value="0">All time</option>
         </select>
+        <button id="themebtn" type="button" aria-label="Switch light or dark" title="Light or dark">◐</button>
         <button class="primary" id="syncbtn">Sync now</button>
       </div>
     </header>
+    <nav class="subtabs" id="subtabs" aria-label="Section" hidden></nav>
     <div id="view"></div>
   </main>
 </div>
@@ -257,6 +391,10 @@ let bankSel = { p: '30' };   // Bank tab date filter
 let riskSel = { p: '30' };   // Risk tab date filter
 let riskFilter = { level: 'medium', confirm: '', q: '' };   // Risk tab: shows Medium and High risk by default
 let supMsg = null;             // result of the last supplier file upload, shown after the page redraws
+let supSel = { p: 'all' };
+let supProd = { dropship: '', shipeaso: '' }; try { Object.assign(supProd, JSON.parse(localStorage.getItem('pd_sup_product') || '{}')); } catch { /* no storage */ }   // product picked on the Supplier tab, per supplier
+const supQuery = () => filterQuery(supSel) + (supProd[supWho] ? '&product=' + encodeURIComponent(supProd[supWho]) : '');
+let supWho = 'dropship'; try { supWho = localStorage.getItem('pd_supplier') || 'dropship'; } catch { /* no storage */ }   // which supplier the Supplier tab shows       // Supplier tab date filter (all time by default: it is an account)
 let prodSel = { p: '30' };      // Products tab date filter
 let trkSel = { p: '30' };      // Live tracking date filter
 let trkFilter = { stage: '', q: '' };   // Live tracking stage chip and search
@@ -278,7 +416,7 @@ const filterBar = (sel, label) => `<div class="toolbar">
     <label>To<input type="date" class="rto" value="${sel.p === 'range' ? sel.to : ''}" max="${isoDay(0)}"></label></span>
   <span class="showing">Showing ${label}</span></div>`;
 const bindFilterBar = (el, apply) => {
-  el.querySelectorAll('.seg button').forEach(b => b.onclick = () => apply({ p: b.dataset.p }));
+  el.querySelectorAll('.seg button[data-p]').forEach(b => b.onclick = () => apply({ p: b.dataset.p }));   // only date buttons: other button groups (stage, supplier) keep their own handlers
   const f = el.querySelector('.rfrom'), t = el.querySelector('.rto');
   const go = () => {
     let a = f.value, b = t.value;
@@ -339,6 +477,49 @@ function spark(vals, color = 'var(--accent)') {
   const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
   const id = 's' + Math.random().toString(36).slice(2, 8);
   return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".3"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#${id})" points="0,${H} ${pts} ${W},${H}"/><polyline fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" points="${pts}"/></svg>`;
+}
+
+/* Sales and ad spend by day, with a readout that follows the pointer or finger */
+function heroChart(daily) {
+  const W = 700, H = 240, L = 46, R = 8, T = 10, B = 24;
+  const sales = daily.map(d => d.salesProj || 0), ads = daily.map(d => d.ads + d.adGst);
+  const max = Math.max(1, ...sales, ...ads) * 1.1, n = daily.length;
+  const x = i => n < 2 ? (L + W - R) / 2 : L + i * (W - L - R) / (n - 1), y = v => T + (1 - v / max) * (H - T - B);
+  const k = v => '₹' + (v >= 1000 ? (Math.round(v / 100) / 10) + 'k' : Math.round(v));
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sales ordered and ad spend for each day">`;
+  for (let i = 0; i <= 3; i++) { const v = max * i / 3; s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${k(v)}</text>`; }
+  const line = a => a.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+  if (n > 1) s += `<polygon points="${x(0)},${y(0)} ${line(sales)} ${x(n - 1)},${y(0)}" fill="var(--s1)" opacity=".09"/><polyline points="${line(sales)}" fill="none" stroke="var(--s1)" stroke-width="2.2" stroke-linejoin="round"/><polyline points="${line(ads)}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>`;
+  else s += `<circle cx="${x(0)}" cy="${y(sales[0] || 0)}" r="5" fill="var(--s1)"/><circle cx="${x(0)}" cy="${y(ads[0] || 0)}" r="5" fill="var(--s2)"/>`;
+  const step = Math.ceil(n / 6);
+  daily.forEach((d, i) => { if (i % step === 0) s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="var(--muted)">${shortDay(d.day)}</text>`; });
+  return s + `<g class="cross" visibility="hidden"><line y1="${T}" y2="${H - B}" stroke="var(--line-strong)"/><circle r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><circle r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/></g></svg>`;
+}
+const shortDay = d => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+function bindHero(box, daily) {
+  if (!box || !daily.length) return;
+  const svg = box.querySelector('svg'), g = svg.querySelector('.cross'), tip = box.querySelector('.tip'), n = daily.length;
+  const sales = daily.map(d => d.salesProj || 0), ads = daily.map(d => d.ads + d.adGst), max = Math.max(1, ...sales, ...ads) * 1.1;
+  const move = e => {
+    const r = svg.getBoundingClientRect(), vx = (e.clientX - r.left) / r.width * 700;
+    const i = Math.max(0, Math.min(n - 1, Math.round((vx - 46) / (646 / Math.max(1, n - 1))))), X = n < 2 ? 369 : 46 + i * 646 / (n - 1), Y = v => 10 + (1 - v / max) * 206;
+    g.setAttribute('visibility', 'visible');
+    const [l, a, b] = g.children; l.setAttribute('x1', X); l.setAttribute('x2', X); a.setAttribute('cx', X); a.setAttribute('cy', Y(sales[i])); b.setAttribute('cx', X); b.setAttribute('cy', Y(ads[i]));
+    tip.hidden = false; tip.innerHTML = `<b>${shortDay(daily[i].day)}</b><br>Sales ${inr(sales[i])}<br>Ads ${inr(ads[i])}`;
+    const px = X / 700 * r.width; tip.style.left = Math.max(0, Math.min(r.width - tip.offsetWidth, px > r.width / 2 ? px - tip.offsetWidth - 12 : px + 12)) + 'px';
+  };
+  svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move);
+  svg.addEventListener('pointerleave', () => { g.setAttribute('visibility', 'hidden'); tip.hidden = true; });
+}
+
+/* On phones every table reads as a list of cards, so each cell needs its column name */
+function labelTables(root) {
+  root.querySelectorAll('table').forEach(t => {
+    const heads = [...t.querySelectorAll('thead th')].map(h => h.textContent.trim());
+    if (heads.length < 3) return;
+    t.classList.add('stack');
+    t.querySelectorAll('tbody tr').forEach(r => [...r.children].forEach((c, i) => { if (c.dataset.label === undefined) c.dataset.label = heads[i] || ''; }));
+  });
 }
 
 /* ---------- Meta CSV parsing ---------- */
@@ -441,96 +622,140 @@ function metaBlock(st, last) {
 /* ---------- views ---------- */
 const views = {
   async overview(el) {
-    const d = await api('/summary?' + filterQuery(ovSel));
+    const q = filterQuery(ovSel);
+    const raw = p => fetch('/api' + p).then(r => r.json()).catch(() => null);   // without the product filter
+    const [d, all, prod, health, funds] = await Promise.all([api('/summary?' + q), api('/summary?days=0'), raw('/products-tracker?' + q), raw('/health'), raw('/meta-funds')]);
+    const history = await raw('/summary?days=0');                                 // every product: your past delivery rate
     const k = d.kpi, ss = d.shopifySales;
     const rangeLabel = ovSel.p === 'all' ? `All time (from ${d.from})` : d.from === d.to ? d.from : `${d.from} to ${d.to}`;
-    const tile = (label, v, note = '', c = '', extra = '') => `<div class="kpi ${c}"><div class="k">${label}</div><div class="v">${v}</div><div class="n">${note}</div>${extra}</div>`;
-    let run = 0; const netSeries = d.daily.map(x => (run += x.gross - x.ads - x.adGst));
-    const health = await api('/health').catch(() => null);
+    const open = d.counts.new + d.counts.shipped, ads = k.adSpend + k.adGstCost;
+    const past = history && history.kpi.settled ? history.kpi.delivered / history.kpi.settled : null;
+    const likely = past === null ? null : k.net + past * k.expectedPending - (1 - past) * open * k.rtoLoss;
+    const config = (prod && prod.config && prod.config.products) || [];
+    // A cost can be set on the Products tab or in Settings, so ask the data check which titles still have none
+    const missing = (((health && health.checks) || []).find(c => c.title === 'Every product has a cost')?.items || []).map(x => x.toLowerCase());
+    const noCost = new Set(config.filter(p => (p.titles || []).some(t => missing.some(m => m.includes(t.toLowerCase())))).map(p => p.name));
+    const rows = ((prod && prod.rows) || []).filter(r => (r.orders || r.adSpend > 0) && (!curProduct || r.name === curProduct));
+    const unsure = rows.filter(r => noCost.has(r.name)).map(r => r.name);
+
+    // The same number of days just before, to compare with
+    let before = null;
+    if (ovSel.p !== 'all' && d.span) {
+      const day = t => new Date(t).toISOString().slice(0, 10), start = Date.parse(d.from);
+      before = await api(`/summary?from=${day(start - d.span * 864e5)}&to=${day(start - 864e5)}`);
+    }
+    // One plain answer at the top
+    const tooEarly = k.settled < 10;
+    const verdict = !k.orders && !ads ? { c: '', t: 'Nothing happened in these dates. Pick a longer range.' }
+      : tooEarly ? { c: '', t: `Too early to judge: only ${k.settled} of ${k.orders} orders have finished delivery.` }
+      : k.net >= 0 ? { c: 'good', t: `You are making money. ${k.delivered} orders delivered, ${k.rto} came back.` }
+      : { c: 'bad', t: `You are losing money. ${k.delivered} delivered, ${k.rto} came back. You need ${k.breakeven === null ? 'more' : k.breakeven.toFixed(0) + '%'} delivered to break even.` };
+    const delta = (now, then, goodWhenUp = true) => {
+      if (!before || !then) return '';
+      const p = Math.round((now - then) / Math.abs(then) * 100), up = p >= 0;
+      return `<span class="delta ${!p || goodWhenUp === null ? '' : up === goodWhenUp ? 'up' : 'down'}">${up ? '▲' : '▼'} ${Math.abs(p)}%</span>`;
+    };
+    const tile = (label, v, note, line = '') => `<div class="tile"><span>${label}</span><b>${v}</b><em>${note}</em>${line}</div>`;
+    const b4 = before && before.kpi, rate = k.settled ? k.delivered / k.settled * 100 : null;
+    const salesOrdered = d.daily.reduce((t, x) => t + (x.salesProj || 0), 0), salesBefore = before ? before.daily.reduce((t, x) => t + (x.salesProj || 0), 0) : 0;
+    const adsBefore = b4 ? b4.adSpend + b4.adGstCost : 0;
+
+    // Where the money from delivered orders went
+    const costs = Math.max(0, k.revenue - k.gross - k.rtoLossTotal);
+    const scale = Math.max(1, k.revenue, costs, k.rtoLossTotal, ads, Math.abs(k.net));
+    const bar = (label, v, show, c = '') => `<div class="bar-row ${c}"><span>${label}</span><b>${show}</b><div class="track"><i style="width:${Math.min(100, Math.abs(v) / scale * 100)}%"></i></div></div>`;
+    const money = `<div class="bars">${bar(`Delivered sales (${k.delivered} orders)`, k.revenue, inr(k.revenue), 'sales')}${bar('Product, delivery and fees', costs, '-' + inr(costs))}
+      ${bar(`Returned orders (${k.rto})`, k.rtoLossTotal, '-' + inr(k.rtoLossTotal))}${bar(k.gstClaimed ? 'Ads' : 'Ads with GST', ads, '-' + inr(ads))}${k.fixed ? bar('Fixed costs', k.fixed, '-' + inr(k.fixed)) : ''}
+      ${bar('Profit so far', k.net, inr(k.net), 'total ' + (k.net >= 0 ? 'good' : 'bad'))}</div>`;
+    const flow = [['Orders placed', k.orders, ''], ['Waiting to ship', d.counts.new, ''], ['On the way', d.counts.shipped, ''], ['Delivered', d.counts.delivered, 'good'], ['Came back', d.counts.rto, 'bad'], ['Cancelled', d.counts.cancelled, '']];
+    const journey = `<div class="bars">${flow.map(([l, v, c], i) => `<div class="bar-row ${i ? c : 'sales'}"><span>${l}</span><b>${v || 0}${i && k.orders ? ` <span class="mut">· ${Math.round((v || 0) / k.orders * 100)}%</span>` : ''}</b><div class="track"><i style="width:${k.orders ? (v || 0) / k.orders * 100 : 0}%"></i></div></div>`).join('')}</div>`;
+
+    // Things that need you, most urgent first
+    const todo = [];
+    if (funds && funds.perDay > 0 && funds.balance < Math.max(300, funds.perDay)) todo.push(['bad', 'Add money to Meta ads', `About ${inr(Math.max(0, funds.balance))} left. Your ads may stop.`, '#metaacct', 'Open Meta account']);
+    if (all.counts.new) todo.push(['warn', `Confirm ${all.counts.new} new order${all.counts.new === 1 ? '' : 's'} before shipping`, 'Call or WhatsApp each cash-on-delivery customer. Cancel the ones who say no.', '#risk', 'Check orders']);
+    if (all.shipDetail.undelivered) todo.push(['warn', `Call ${all.shipDetail.undelivered} customer${all.shipDetail.undelivered === 1 ? '' : 's'} whose delivery failed`, 'A call now can save the order from coming back.', '#tracking', 'See them']);
+    if (all.shipDetail.out_for_delivery) todo.push(['info', `${all.shipDetail.out_for_delivery} order${all.shipDetail.out_for_delivery === 1 ? ' is' : 's are'} out for delivery`, 'Remind them to keep the cash ready.', '#tracking', 'See them']);
+    if (unsure.length) todo.push(['warn', `Set the supplier cost for ${unsure.join(', ')}`, 'Until then its profit is a guess.', '#products', 'Set cost']);
+    const stale = ((health && health.checks) || []).filter(c => /Dropship India orders|Shipeaso orders/.test(c.title) && c.level !== 'ok');
+    if (stale.length) todo.push(['info', 'Supplier data is old', 'Run the supplier refresh to update delivered and returned orders.', '#supplier', 'Open Supplier']);
+    const ICON = { bad: '!', warn: '!', info: 'i' };
+
+    const pRow = r => {
+      const settled = r.delivered + r.rto;
+      const [vc, vt] = noCost.has(r.name) ? ['warn', 'Set cost'] : settled < 10 ? ['', 'Too early'] : r.net >= 0 ? ['good', 'Making money'] : ['bad', 'Losing money'];
+      return `<tr><td><b>${esc(r.name)}</b></td><td class="r">${r.orders}<div class="sub">${r.cancelled ? r.cancelled + ' cancelled' : ''}</div></td>
+        <td class="r">${settled ? Math.round(r.delivered / settled * 100) + '%' : '–'}<div class="sub">${r.delivered} of ${settled}</div></td>
+        <td class="r">${inr(r.adSpend)}<div class="sub">${r.cpa ? inr(r.cpa) + ' per order' : ''}</div></td>
+        <td class="r ${cls(r.net)}">${inr(r.net)}<div class="sub">${r.netIfDelivered !== r.net ? 'up to ' + inr(r.netIfDelivered) : ''}</div></td>
+        <td><span class="tagv ${vc}">${vt}</span></td></tr>`;
+    };
+    const row = (label, v, c = '', bold = false) => `<tr${bold ? ' style="font-weight:700"' : ''}><td>${label}</td><td class="r ${c}">${v}</td></tr>`;
     const empty = !k.orders && !status.syncs.length;
-    const REASON = { customer: 'Customer changed mind', fraud: 'Fraud', inventory: 'Out of stock', declined: 'Payment declined', other: 'Other', return: 'Return' };
-    const open = d.counts.new + d.counts.shipped, adTotal = k.adSpend + k.adGstCost;
-    const deliveryRate = k.settled ? k.delivered / k.settled * 100 : null;
-    const rateGood = deliveryRate !== null && k.breakeven !== null ? deliveryRate >= k.breakeven : null;
-    const rtoLossTotal = k.rtoLossTotal, deliveredProfit = k.gross + rtoLossTotal;
-    const row = (label, v, c = '', note = '', bold = false) => `<tr${bold ? ' style="font-weight:700"' : ''}><td>${label}${note ? `<div class="mut" style="font-size:12px;font-weight:400">${note}</div>` : ''}</td><td class="r ${c}">${v}</td></tr>`;
-    const SEG = { new: 'var(--warn)', shipped: 'var(--accent)', delivered: 'var(--good)', rto: 'var(--bad)', cancelled: 'var(--bar)' };
+
     el.innerHTML = filterBar(ovSel, rangeLabel) + `
-      ${health ? `<details class="card" style="margin-bottom:18px;padding:12px 16px;${health.warnings ? 'border-left:4px solid var(--warn)' : ''}"><summary style="cursor:pointer;font-weight:600">${health.warnings ? `Data checks: ${health.warnings} thing${health.warnings === 1 ? '' : 's'} to look at` : 'Data checks: everything matches'} <span class="mut" style="font-weight:400;font-size:13px">· ${health.checks.length} checks</span></summary>
-        <table style="margin-top:10px"><tbody>${health.checks.map(c => `<tr><td style="width:28px">${c.level === 'ok' ? '<span class="pos">✓</span>' : c.level === 'warn' ? '<span class="neg">!</span>' : '<span class="mut">i</span>'}</td><td><b>${esc(c.title)}</b><div class="mut" style="font-size:13px">${esc(c.detail)}${c.items && c.items.length ? ': ' + c.items.slice(0, 6).map(esc).join('; ') + (c.items.length > 6 ? '…' : '') : ''}</div></td></tr>`).join('')}</tbody></table></details>` : ''}
-      ${empty ? `<div class="banner"><span>No data yet. Connect Shopify and Meta in <a href="#settings">Settings</a>, or load sample data to look around.</span><button id="demo">Load sample data</button></div>` : ''}
-
-      <div class="sect">How you are doing</div>
-      <div class="kpis">
-        ${tile('Net profit so far', inr(k.net), `${k.delivered} delivered and ${k.rto} returned orders, minus ads${k.fixed ? ' and fixed costs' : ''}`, 'mid ' + (k.net >= 0 ? 'good' : 'bad'), spark(netSeries, k.net >= 0 ? 'var(--good)' : 'var(--bad)'))}
-        ${tile('If open orders are delivered', inr(k.netIfDelivered), `${open} orders still on the way would add ${inr(k.expectedPending)}`, 'mid ' + (k.netIfDelivered >= 0 ? 'good' : 'bad'))}
-        ${tile('Ad spend', inr(k.adSpend), `${k.gstClaimed ? '' : `GST ${inr(k.adGst)} is added in the profit · `}ROAS ${k.roas ? k.roas.toFixed(1) + 'x' : 'n/a'} · ${inr(k.cpa)} per order`, 'mid', spark(d.daily.map(x => x.ads)))}
-        ${tile('Delivery rate', deliveryRate === null ? '–' : deliveryRate.toFixed(0) + '%', k.settled ? `${k.delivered} delivered of ${k.settled} settled${k.breakeven !== null ? ` · breakeven ${k.breakeven.toFixed(0)}%` : ''}` : 'Appears once orders are delivered or returned', 'mid ' + (rateGood === null ? '' : rateGood ? 'good' : 'bad'))}
-      </div>
-
-      <div class="sect">Orders</div>
-      <div class="card"><div class="pipe" role="img" aria-label="Orders by status">${STATUSES.filter(s => d.counts[s]).map(s => `<i style="width:${d.counts[s] / Math.max(1, k.orders) * 100}%;background:${SEG[s]}" title="${STATUS_LABEL[s]}: ${d.counts[s]}"></i>`).join('')}</div>
-        <div class="scroll" style="margin-top:16px"><table><thead><tr><th>Status</th><th class="r">Orders</th><th class="r">Share</th><th class="r">Order value</th></tr></thead><tbody>
-        ${STATUSES.map(s => `<tr><td><span class="pill ${s}">${STATUS_LABEL[s]}</span></td><td class="r"><b>${d.counts[s] || 0}</b></td><td class="r mut">${k.orders ? Math.round((d.counts[s] || 0) / k.orders * 100) : 0}%</td><td class="r">${inr(d.statusValue[s] || 0)}</td></tr>${s === 'shipped' && d.counts.shipped ? [['In transit', d.shipDetail.in_transit], ['Out for delivery', d.shipDetail.out_for_delivery], ['Undelivered, courier could not deliver', d.shipDetail.undelivered]].map(([l, n]) => `<tr class="mut"><td style="padding-left:28px;font-size:13px">${l}</td><td class="r" style="font-size:13px">${n}</td><td></td><td></td></tr>`).join('') : ''}`).join('')}
-        <tr style="font-weight:600"><td>All orders</td><td class="r">${k.orders}</td><td class="r mut">100%</td><td class="r">${inr(Object.values(d.statusValue).reduce((a, v) => a + v, 0))}</td></tr></tbody></table></div>
-        <div class="mini"><div><span>Sales if every open order is delivered</span><b>${inr(k.salesIfDelivered)}</b></div><div><span>Sales from delivered orders only</span><b>${inr(k.salesDelivered)}</b></div><div><span>Paid on delivery (COD)</span><b>${Math.round(k.codShare)}%</b></div></div></div>
-
-      <div class="sect">Profit and trend</div>
-      <div class="two">
-        <div class="card"><h2>Daily profit and ad spend</h2>
-          <div class="legend"><span><i style="background:var(--accent)"></i>Gross profit</span><span><i style="background:var(--bar)"></i>Ad spend</span><span><i style="background:var(--good)"></i>Net after ads</span></div>
-          ${chart(d.daily)}
-          <p class="mut" style="font-size:12px;margin:8px 0 0">Profit counts on the day an order was placed, once it is delivered or returned. Ad spend counts as it happens, so the line dips while orders are on the way.</p>
-          <div class="mini">
-            <div><span>Average daily ad spend</span><b>${inr(k.adSpend / Math.max(1, d.span))}</b></div>
-            <div><span>Orders per day</span><b>${(k.orders / Math.max(1, d.span)).toFixed(1)}</b></div>
-            <div><span>Best profit day</span><b>${(() => { const b = [...d.daily].sort((a, c) => c.gross - a.gross)[0]; return b && b.gross > 0 ? inr(b.gross) + ' <em>' + b.day.slice(5) + '</em>' : '–'; })()}</b></div>
-          </div></div>
-        <div class="card"><h2>Where the profit comes from</h2>
-          <table><tbody>
-            ${row(`Delivered orders <span class="mut">(${k.delivered})</span>`, '+' + inr(deliveredProfit), 'pos')}
-            ${row(`Returned orders <span class="mut">(${k.rto})</span>`, '-' + inr(rtoLossTotal), rtoLossTotal ? 'neg' : 'mut')}
-            ${row('Gross profit', inr(k.gross), cls(k.gross), '', true)}
-            ${row('Ad spend', '-' + inr(k.adSpend), 'neg')}
-            ${k.gstClaimed ? '' : row(`GST on ads <span class="mut">(${Math.round(k.adSpend ? k.adGst / k.adSpend * 100 : 0)}%)</span>`, '-' + inr(k.adGst), 'neg')}
-            ${k.fixed ? row('Fixed costs', '-' + inr(k.fixed), 'neg') : ''}
-            ${row('Net profit so far', inr(k.net), cls(k.net), '', true)}
-            ${row(`Open orders <span class="mut">(${open}) if delivered</span>`, '+' + inr(k.expectedPending), 'pos')}
-            ${row('Net if all open orders are delivered', inr(k.netIfDelivered), cls(k.netIfDelivered), '', true)}
-          </tbody></table>
-          <p class="mut" style="font-size:12px;margin:12px 0 0">${k.settled ? `Each delivered order earns about ${inr(k.avgDelivered)} and each return costs ${inr(k.rtoLoss)}.` : ''} Cancelled orders are left out.</p></div>
-      </div>
-
-      <div class="sect">Sales, the way Shopify counts them</div>
-      <div class="card">
-        <div class="kpis">
-          ${tile('Gross sales', inr(ss.gross), `${ss.grossOrders} orders, before discounts`)}
-          ${tile('Discounts', '-' + inr(ss.discounts), 'On the day each order was placed')}
-          ${tile('Returns', '-' + inr(ss.returns), `${ss.returnOrders} refund${ss.returnOrders === 1 ? '' : 's'}${ss.returnsFromEarlier ? ', ' + ss.returnsFromEarlier + ' from earlier orders' : ''}, on the day refunded`, ss.returns ? 'bad' : '')}
-          ${tile('Total sales', inr(ss.net), 'Matches Shopify Analytics', 'good', spark([...ss.byDay].reverse().map(x => x.net)))}
+      ${empty ? `<div class="banner"><span>No data yet. Connect Shopify and Meta in <a href="#settings">Settings</a>, or load sample data.</span><button id="demo">Load sample data</button></div>` : ''}
+      <section class="card hero" aria-label="How you are doing">
+        <div class="hero-l">
+          <div class="eyebrow">Profit so far</div>
+          <div class="figure ${verdict.c}">${inr(k.net)}</div>
+          <p>${verdict.t}</p>
+          <div class="split">
+            <div><span>${likely !== null && open ? 'Likely final' : 'If all open deliver'}</span><b class="${cls(likely !== null && open ? likely : k.netIfDelivered)}">${inr(likely !== null && open ? likely : k.netIfDelivered)}</b></div>
+            <div><span>Best case</span><b class="${cls(k.netIfDelivered)}">${inr(k.netIfDelivered)}</b></div>
+          </div>
         </div>
-        ${ss.noRefund.orders ? `<p class="mut" style="font-size:12.5px;margin:14px 0 0"><b>${ss.noRefund.orders} cancelled order${ss.noRefund.orders === 1 ? '' : 's'} (${inr(ss.noRefund.value)}) ha${ss.noRefund.orders === 1 ? 's' : 've'} no refund in Shopify</b>, so they still count as sales here, as in Shopify's report.</p>` : ''}
-        <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:600">Day by day</summary>
-          <div class="scroll" style="margin-top:10px"><table><thead><tr><th>Date</th><th class="r">Orders</th><th class="r">Gross sales</th><th class="r">Discounts</th><th class="r">Returns that day</th><th class="r">Total sales</th></tr></thead><tbody>${ss.byDay.slice(0, 120).map(x => `
-            <tr><td>${x.day}</td><td class="r">${x.placed}</td><td class="r">${inr(x.gross)}</td><td class="r ${x.discounts ? 'neg' : 'mut'}">${x.discounts ? '-' + inr(x.discounts) : '–'}</td>
-            <td class="r ${x.returns ? 'neg' : 'mut'}">${x.returns ? '-' + inr(x.returns) + ' <span class="mut">(' + x.returnOrders + ')</span>' : '–'}</td><td class="r"><b>${inr(x.net)}</b></td></tr>`).join('')}</tbody></table></div></details>
-        ${ss.returnOrders ? `<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Cancelled and returned orders <span class="mut" style="font-weight:400;font-size:13px">· ${Object.entries(ss.byReason).map(([r, v]) => `${REASON[r] || r} ${v.orders}`).join(', ')}</span></summary>
-          <div class="scroll" style="margin-top:10px"><table><thead><tr><th>Order</th><th>Placed</th><th>Refunded</th><th>Reason</th><th class="r">Amount</th></tr></thead><tbody>${ss.list.map(o => `
-            <tr><td>${esc(o.name)}</td><td>${o.placedDay}</td><td>${o.refundDay}${o.placedDay !== o.refundDay ? ' <span class="mut">(later)</span>' : ''}</td>
-            <td><span class="pill ${o.reason === 'fraud' ? 'risk-high' : 'cancelled'}">${REASON[o.reason] || o.reason}</span></td><td class="r">${inr(o.total)}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
+        <div class="hero-r">
+          <div class="chart-h"><h2>Sales and ad spend</h2><div class="key"><span><i></i>Sales ordered</span><span><i class="d"></i>Ad spend</span></div></div>
+          <div class="plot">${heroChart(d.daily)}<div class="tip" hidden></div></div>
+        </div>
+      </section>
+      <div class="tiles">
+        ${tile('Orders', k.orders, `${delta(k.orders, b4 && b4.orders)}${(k.orders / Math.max(1, d.span)).toFixed(1)} a day`, spark(d.shopifySales.byDay.map(x => x.placed).reverse(), 'var(--s1)'))}
+        ${tile('Sales ordered', inr(salesOrdered), `${delta(salesOrdered, salesBefore)}not yet all delivered`, spark(d.daily.map(x => x.salesProj || 0), 'var(--s1)'))}
+        ${tile('Ad spend', inr(ads), `${delta(ads, adsBefore, null)}${ads ? '₹' + (salesOrdered / ads).toFixed(1) + ' sales per ₹1' : 'no spend'}`, spark(d.daily.map(x => x.ads), 'var(--s2)'))}
+        ${tile('Delivery rate', rate === null ? '–' : Math.round(rate) + '%', k.breakeven === null ? `${k.delivered} of ${k.settled}` : `Break-even ${Math.round(k.breakeven)}% · ${k.delivered} of ${k.settled}`)}
+      </div>
+      <div class="duo">
+        <div class="card"><h2>Where the money goes</h2>${money}</div>
+        <div class="card"><h2>Where your orders are</h2>${journey}</div>
+      </div>
+      <div class="tiles">
+        ${tile('Ad cost per order', k.cpa ? inr(k.cpa) : '–', `${delta(k.cpa, b4 && b4.cpa, false)}before GST`)}
+        ${tile('Profit per order', inr(k.profitPerOrder), 'finished orders only')}
+        ${tile('Bank balance', inr(k.bankBalance), '<a href="#bank">Open passbook</a>')}
+        ${tile('Meta balance', funds ? inr(funds.balance) : '–', funds && funds.balance <= 0 ? '<a href="#metaacct">Recharge now</a>' : funds && funds.perDay > 0 ? `about ${funds.daysLeft.toFixed(1)} days left` : '<a href="#metaacct">Open account</a>')}
       </div>
 
-      ${curProduct ? '<p class="mut" style="font-size:12.5px;margin-top:22px">Bank and supplier wallet are shared by all products, so they show under All products only.</p>' : `
-      <div class="sect">Cash</div>
-      <div class="three">
-        <div class="card"><h2>Bank movement</h2>${d.bankByCategory.length ? `<table><tbody>${d.bankByCategory.map(b => `<tr><td>${esc(b.category)}</td><td class="r ${b.type === 'in' ? 'pos' : 'neg'}">${b.type === 'in' ? '+' : '-'}${inr(b.amt)}</td></tr>`).join('')}</tbody></table>
-          <div class="mini" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span>Balance now</span><b>${inr(k.bankBalance)}</b></div><div><span>This period in / out</span><b>${inr(k.bankIn)} / ${inr(k.bankOut)}</b></div></div>` : '<div class="empty">No bank entries yet.</div>'}</div>
-        <div class="card"><h2>Orders vs bank</h2><table><tbody>
-          ${row('Delivered revenue (after GST)', inr(k.revenue))}${row('Money received in bank', inr(k.bankIn))}${row('Gap', inr(k.bankIn - k.revenue), cls(k.bankIn - k.revenue), '', true)}</tbody></table>
-          <p class="mut" style="font-size:12px;margin:10px 0 0">A large negative gap usually means COD money from the courier has not arrived yet.</p></div>
-      </div>`}`;
+      <h3 class="h">What to do today</h3>
+      <div class="card todo">${todo.length ? todo.map(([c, h, t, href, a]) => `<div class="item"><i class="${c}">${ICON[c]}</i><div><b>${h}</b><span>${t}</span></div><a class="go" href="${href}">${a}</a></div>`).join('') : '<div class="empty">Nothing urgent today.</div>'}</div>
+
+      <h3 class="h">Your products</h3>
+      <div class="card">${rows.length ? `<div class="scroll"><table><thead><tr><th>Product</th><th class="r">Orders</th><th class="r">Delivered</th><th class="r">Ads</th><th class="r">Profit so far</th><th>Result</th></tr></thead><tbody>${rows.map(pRow).join('')}</tbody></table></div>` : '<div class="empty">No orders or ads in these dates.</div>'}</div>
+
+      <details class="more"><summary>More detail: daily chart, profit breakdown, Shopify sales, cash and data checks</summary>
+        <div class="two">
+          <div class="card"><h2>Daily profit and ad spend</h2>
+            <div class="legend"><span><i style="background:var(--accent)"></i>Gross profit</span><span><i style="background:var(--bar)"></i>Ad spend</span><span><i style="background:var(--good)"></i>Net after ads</span></div>
+            ${chart(d.daily)}</div>
+          <div class="card"><h2>How the profit adds up</h2><table><tbody>
+            ${row(`Delivered orders (${k.delivered})`, '+' + inr(k.gross + k.rtoLossTotal), 'pos')}
+            ${row(`Returned orders (${k.rto})`, '-' + inr(k.rtoLossTotal), 'neg')}
+            ${row('Ad spend', '-' + inr(k.adSpend), 'neg')}
+            ${k.gstClaimed ? '' : row('GST on ads', '-' + inr(k.adGst), 'neg')}
+            ${k.fixed ? row('Fixed costs', '-' + inr(k.fixed), 'neg') : ''}
+            ${row('Profit so far', inr(k.net), cls(k.net), true)}</tbody></table></div>
+        </div>
+        <div class="card"><h2>Sales, the way Shopify counts them</h2><table><tbody>
+          ${row('Gross sales', inr(ss.gross))}${row('Discounts', '-' + inr(ss.discounts))}${row('Returns', '-' + inr(ss.returns))}${row('Total sales', inr(ss.net), '', true)}</tbody></table></div>
+        ${curProduct ? '' : `<div class="card"><h2>Bank</h2><table><tbody>${d.bankByCategory.map(b => row(esc(b.category), (b.type === 'in' ? '+' : '-') + inr(b.amt), b.type === 'in' ? 'pos' : 'neg')).join('')}${row('Balance now', inr(k.bankBalance), '', true)}</tbody></table></div>`}
+        ${health ? `<div class="card"><h2>Data checks</h2><table><tbody>${health.checks.map(c => `<tr><td style="width:28px">${c.level === 'ok' ? '<span class="pos">✓</span>' : '<span class="neg">!</span>'}</td><td><b>${esc(c.title)}</b><div class="mut" style="font-size:13px;white-space:normal">${esc(c.detail)}${c.items && c.items.length ? ': ' + c.items.slice(0, 6).map(esc).join('; ') : ''}</div></td></tr>`).join('')}</tbody></table></div>` : ''}
+      </details>`;
     $('#demo')?.addEventListener('click', async () => { await api('/demo', { method: 'POST' }); render(); });
+    const more = el.querySelector('details.more');
+    more.open = !!window.__moreOpen; more.ontoggle = () => { window.__moreOpen = more.open; };
     bindFilterBar(el, sel => { ovSel = sel; render(); });
+    bindHero(el.querySelector('.plot'), d.daily);
   },
 
   async orders(el) {
@@ -569,117 +794,105 @@ const views = {
     load();
   },
 
+  async shipeaso(el) {   // Supplier tab, Shipeaso view (COD is paid straight to your bank)
+    const d = await api('/shipeaso/summary?' + supQuery());
+    const sn = d.snapshot, o = d.orders, t = d.totals;
+    const tile = (label, v, note = '', c = '') => `<div class="kpi ${c}"><div class="k">${label}</div><div class="v">${v}</div><div class="n">${note}</div></div>`;
+    const when = iso => iso ? new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '–';
+    const LABEL = { CONFIRMED_BY_SELLER: 'Not shipped yet', SHIPPED: 'In transit', OUT_FOR_DELIVERY: 'Out for delivery', UNDELIVERED: 'Undelivered', DELIVERED: 'Delivered', RTO: 'RTO', CANCELLED_BY_DROPSHIPPER: 'Cancelled', FAILED_TO_SYNC: 'Failed to sync' };
+    const rangeNote = d.allTime ? 'All time' : d.from === d.to ? d.from : `${d.from} to ${d.to}`;
+    const seg = [['Delivered', o.delivered, 'var(--good)'], ['RTO', o.rto, 'var(--bad)'], ['Out for delivery', o.outForDelivery, 'var(--accent-2)'], ['Undelivered', o.undelivered, 'var(--warn)'], ['In transit', o.inTransit, 'var(--accent)'], ['Not shipped yet', o.notShipped, 'var(--bar)'], ['Cancelled', o.cancelled, 'var(--line-strong)']];
+    return filterBar(supSel, rangeNote) + `
+      <p class="mut" style="font-size:12.5px;margin:0 0 14px">From the Shipeaso panel, last read ${d.lastRead ? when(d.lastRead) : 'never'}. Shipeaso pays COD straight to your bank; each payment is added to the Bank tab. Only orders for products marked Shipeaso on the Products tab are counted.${d.product ? ` Orders show only ${esc(d.product)}; the balances and the earnings table are for all Shipeaso products, as Shipeaso reports them per day, not per product.` : ''}</p>
+      ${sn ? `<div class="kpis">
+        ${tile('Balance due to you', inr(sn.balance_due, 2), 'Earned and not paid yet', sn.balance_due > 0 ? 'good' : '')}
+        ${tile('Payable now', inr(sn.payable, 2), 'Ready for the next payment')}
+        ${tile('Paid to your bank', inr(sn.paid, 2), 'All payments so far')}
+        ${tile('Held for open orders', inr(sn.est_hold, 2), 'Shipeaso estimate, adjusted as orders close')}
+      </div>` : '<div class="card"><div class="empty">Shipeaso has not been read yet.</div></div>'}
+      <div class="sect">Orders with Shipeaso</div>
+      <div class="card">${o.total ? `<div class="pipe" role="img" aria-label="Orders by status">${seg.filter(x => x[1]).map(([l, n, c]) => `<i style="width:${n / o.total * 100}%;background:${c}" title="${l}: ${n}"></i>`).join('')}</div>
+        <div class="pipekey">${seg.map(([l, n, c]) => `<span><i style="background:${c}"></i>${l}<b>${n}</b></span>`).join('')}</div>
+        <div class="mini"><div><span>Delivery rate (delivered of settled)</span><b>${o.deliveryRate === null ? '–' : o.deliveryRate.toFixed(0) + '%'}</b></div><div><span>Settled</span><b>${o.settled} <em>${o.delivered} delivered, ${o.rto} RTO</em></b></div><div><span>Still open</span><b>${o.open} <em>of ${o.total} orders</em></b></div></div>
+        <div class="scroll" style="margin-top:16px"><table><thead><tr><th>Order</th><th>Status</th><th>Since</th><th>AWB</th><th>Payment</th><th class="r">Amount</th></tr></thead><tbody>
+        ${d.list.slice(0, 200).map(r => `<tr><td>${esc(r.order_name)}</td><td>${LABEL[r.status] || esc(r.status)}</td><td class="mut">${when(r.status_at)}</td><td class="mut">${esc(r.awb || '–')}</td><td>${r.payment === 'cod' ? 'COD' : r.payment ? 'Prepaid' : '–'}</td><td class="r">${r.total ? inr(r.total) : '–'}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">No Shipeaso orders yet.</div>'}</div>
+      <div class="sect">Earnings and payments</div>
+      <div class="card">${d.earnings.length ? `<div class="scroll"><table><thead><tr><th>Date</th><th class="r">Delivered</th><th class="r">RTO</th><th class="r">Margin</th><th class="r">RTO penalty</th><th class="r">Payable</th><th class="r">Paid to bank</th><th class="r">Balance after</th></tr></thead><tbody>
+        ${d.earnings.map(r => `<tr><td>${r.day}</td><td class="r">${r.delivered}</td><td class="r">${r.rtos}</td><td class="r pos">${inr(r.margin, 2)}</td><td class="r ${r.penalty ? 'neg' : 'mut'}">${r.penalty ? '-' + inr(Math.abs(r.penalty), 2) : '–'}</td><td class="r">${inr(r.payable, 2)}</td><td class="r ${r.payment ? 'pos' : 'mut'}">${r.payment ? inr(r.payment, 2) : '–'}</td><td class="r"><b>${inr(r.final, 2)}</b></td></tr>`).join('')}
+        <tr style="font-weight:600"><td>Total</td><td class="r">${t.delivered}</td><td class="r">${t.rtos}</td><td class="r">${inr(t.margin, 2)}</td><td class="r">${t.penalty ? '-' + inr(Math.abs(t.penalty), 2) : '–'}</td><td></td><td class="r">${inr(t.payment, 2)}</td><td></td></tr></tbody></table></div>`
+        : '<div class="empty">No earnings yet. They appear here once Shipeaso orders are delivered or returned.</div>'}</div>`;
+  },
+
   async supplier(el) {
-    const [sup, charges, stmts, sorders, cfg, snaps, wtx] = await Promise.all([api('/supplier-wallet'), api('/supplier-charges'), api('/supplier/statements'), api('/supplier/orders'), api('/settings'), api('/supplier-snapshots'), api('/supplier/wallet-txns')]);
-    const tile = (k, v, n = '', c = '') => `<div class="kpi ${c}"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`;
-    const signed = (n, d = 0) => (n < 0 ? '-' : n > 0 ? '+' : '') + inr(Math.abs(n), d);
-    const CHARGE_TYPES = ['RTO charge', 'Product cost', 'COD fee', 'Other charge'];
-    const lat = sup.latestStatement;
-
-    // what the supplier's own numbers say about the amounts in Settings
-    const pen = sorders.filter(o => o.rto_penalty + o.rvp_penalty > 0);
-    const avgPen = pen.length ? pen.reduce((a, o) => a + o.rto_penalty + o.rvp_penalty, 0) / pen.length : null;
-    const price = sorders.length ? sorders.reduce((a, o) => a + (o.amount - o.ds_margin) / Math.max(1, o.qty), 0) / sorders.length : null;
-    const tips = [];
-    if (avgPen && (Math.round(avgPen) !== Math.round(cfg.supplier_rto_charge) || Math.round(avgPen) !== Math.round(cfg.return_ship))) tips.push({ key: 'rto', text: `The supplier charges <b>${inr(avgPen)}</b> per returned order. Settings has ${inr(cfg.return_ship)} for the return courier and ${inr(cfg.supplier_rto_charge)} as the supplier's RTO charge.`, button: `Use ${inr(avgPen)} for both` });
-    if (price && Math.round(price) !== Math.round(cfg.default_cost)) tips.push({ key: 'cost', text: `The supplier's price works out to <b>${inr(price)}</b> a unit (order amount minus their margin). Settings has <b>${inr(cfg.default_cost)}</b> as the product cost. Change it in Settings if the difference is not a fee you pay separately.` });
-
-    el.innerHTML = `
+    const cfg = await api('/products-tracker/config').catch(() => ({ products: [] }));
+    const isShip = p => /shipeaso/i.test(p.supplier || '');
+    const mine = (cfg.products || []).filter(p => p.name && (supWho === 'shipeaso' ? isShip(p) : !isShip(p))).map(p => p.name);
+    if (supProd[supWho] && !mine.includes(supProd[supWho])) supProd[supWho] = '';
+    const pick = `<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px"><div class="seg" role="group" aria-label="Supplier">${[['dropship', 'Dropship India'], ['shipeaso', 'Shipeaso']].map(([k, l]) => `<button type="button" data-who="${k}" class="${supWho === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+      ${mine.length > 1 || supProd[supWho] ? `<select id="supprod" aria-label="Product" title="Show one of this supplier's products"><option value="">All ${supWho === 'shipeaso' ? 'Shipeaso' : 'Dropship India'} products</option>${mine.map(n => `<option value="${esc(n)}"${n === supProd[supWho] ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>` : mine.length === 1 ? `<span class="mut" style="font-size:13px">Product: ${esc(mine[0])}</span>` : ''}</div>`;
+    const bindPick = () => {
+      el.querySelectorAll('button[data-who]').forEach(b => b.onclick = () => { supWho = b.dataset.who; try { localStorage.setItem('pd_supplier', supWho); } catch { /* ignore */ } render(); });
+      const ps = el.querySelector('#supprod'); if (ps) ps.onchange = () => { supProd[supWho] = ps.value; try { localStorage.setItem('pd_sup_product', JSON.stringify(supProd)); } catch { /* ignore */ } render(); };
+    };
+    if (supWho === 'shipeaso') { el.innerHTML = pick + await views.shipeaso(el); bindPick(); bindFilterBar(el, sel => { supSel = sel; render(); }); return; }
+    const [d, stmts] = await Promise.all([api('/supplier/summary?' + supQuery()), api('/supplier/statements')]);
+    const sn = d.snapshot, f = d.flow, o = d.orders, b = d.breakdown;
+    const tile = (label, v, note = '', c = '') => `<div class="kpi ${c}"><div class="k">${label}</div><div class="v">${v}</div><div class="n">${note}</div></div>`;
+    const row = (label, v, c = '', bold = false) => `<tr${bold ? ' style="font-weight:700"' : ''}><td>${label}</td><td class="r ${c}">${v}</td></tr>`;
+    const sgn = n => (n < 0 ? '-' : '+') + inr(Math.abs(n), 2);
+    const when = iso => new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const read = d.lastRead ? when(d.lastRead) : 'never';
+    const KIND = { recharge: 'Wallet recharge', withdrawal: 'Withdrawn to your bank' };
+    if (!sn) { el.innerHTML = pick + '<div class="card"><div class="empty">No Dropship India data yet. Run the Dropship India refresh to read the panel.</div></div>'; bindPick(); return; }
+    const rangeNote = d.allTime ? 'All time' : d.from === d.to ? d.from : `${d.from} to ${d.to}`;
+    const seg = [['Delivered', o.delivered, 'var(--good)'], ['RTO', o.rto, 'var(--bad)'], ['Out for delivery', o.outForDelivery, 'var(--accent-2)'], ['Undelivered', o.undelivered, 'var(--warn)'], ['In transit', o.inTransit, 'var(--accent)'], ['Not shipped yet', o.notShipped, 'var(--bar)'], ['Cancelled', o.cancelled, 'var(--line-strong)']];
+    el.innerHTML = pick + filterBar(supSel, rangeNote) + `
+      <p class="mut" style="font-size:12.5px;margin:0 0 14px">From the Dropship India panel, last read ${read}. Wallet balance and outstanding are as of now; everything else follows the dates above (orders by the day they were placed).${d.product ? ` <b>Showing ${esc(d.product)}:</b> orders, earnings and each payout's delivered, RTO, earned and RTO fees count only this product. The wallet, payout amounts and hold are shared by all products.` : ''}</p>
       <div class="kpis">
-        ${tile('Added to wallet', inr(sup.added), `${sup.entries} recharge${sup.entries === 1 ? '' : 's'}${sup.last ? ', last on ' + sup.last : ''}. Entered on the Bank tab`)}
-        ${tile('Payout statements', signed(sup.statementsNet), sup.statementsCount ? `${sup.statementsCount} statement${sup.statementsCount === 1 ? '' : 's'}${lat ? '. ' + inr(lat.hold_current) + ' held for open orders' : ''}` : 'Upload the supplier\'s payout file below', sup.statementsNet < 0 ? 'bad' : '')}
-        ${tile('Charges you entered', '-' + inr(sup.manualCharges), `${sup.manualCount} charge${sup.manualCount === 1 ? '' : 's'}`, sup.manualCharges ? 'bad' : '')}
-        ${tile('Wallet balance', inr(sup.balance), sup.balance < 0 ? 'Negative: top up the wallet' : 'Added, plus statements, minus charges' + (sup.autoOn && sup.rtoCharges ? ', minus ' + inr(sup.rtoCharges) + ' automatic RTO charges' : '') + (sup.adjust ? ', ' + signed(sup.adjust, 2) + ' adjustment to match the supplier' : ''), sup.balance < 0 ? 'bad' : 'good')}
+        ${tile('Wallet balance', inr(sn.balance, 2), d.matches ? 'Matches the Dropship India wallet' : 'Recharges, payouts and withdrawals add up to ' + inr(f.balance, 2), sn.balance < 0 ? 'bad' : '')}
+        ${tile('Owed to you (outstanding)', inr(sn.outstanding, 2), 'COD earned on delivered orders, not paid out yet', 'good')}
+        ${tile('Paid into your wallet', inr(f.paidIn, 2), `${f.paidInCount} daily payout${f.paidInCount === 1 ? '' : 's'} that paid you`)}
+        ${tile('Withdrawn to your bank', inr(-f.withdrawn, 2), `${f.withdrawals} withdrawal${f.withdrawals === 1 ? '' : 's'}${d.processing > 0.5 ? ` · ${inr(d.processing, 2)} still processing` : ''}`)}
       </div>
 
-      <div class="card" style="margin-top:22px"><h2>The supplier's own Wallet page</h2>
-        <p class="mut" style="margin:-6px 0 14px;font-size:13px">Copy the numbers from the supplier's Wallet page to see what they owe you and to check that your wallet matches theirs. <b>Outstanding</b> is COD the couriers collected, minus logistics charges. It is yours, but it is not in the wallet until the supplier pays it out.</p>
-        ${snaps.length ? (() => {
-          const sn = snaps[0], diff = sn.balance === null ? null : sup.balance - sn.balance;
-          const match = diff !== null && Math.abs(diff) < 0.5;
-          return `<div class="kpis" style="margin-bottom:14px">
-            ${tile('Supplier shows: current balance', sn.balance === null ? '–' : inr(sn.balance, 2), `Copied on ${sn.day}`)}
-            ${tile('Outstanding: owed to you', sn.outstanding === null ? '–' : inr(sn.outstanding, 2), 'COD collected minus logistics charges. Not in the wallet yet', sn.outstanding ? 'good' : '')}
-            ${tile('Withdrawn till date', sn.withdrawn === null ? '–' : inr(sn.withdrawn, 2), sn.payments === null ? '' : 'Payments till date ' + inr(sn.payments, 2))}
-            ${tile('Our wallet vs theirs', diff === null ? '–' : match ? 'Matches' : signed(diff, 2), diff === null ? 'No balance copied' : match ? 'The dashboard wallet is the same as the supplier\'s' : `Dashboard ${inr(sup.balance, 2)}, supplier ${inr(sn.balance, 2)}`, diff === null ? '' : match ? 'good' : 'bad')}
-          </div>
-          ${diff !== null && !match ? `<div class="banner" style="margin-bottom:14px"><span>The wallet here is <b>${inr(Math.abs(diff), 2)} ${diff > 0 ? 'higher' : 'lower'}</b> than the supplier's. Check for a missing recharge, payout statement or charge. If you know the reason is something else, you can make the wallet match.</span><button data-match="${(cfg.supplier_adjust || 0) - diff}">Match the wallet to the supplier</button></div>` : ''}
-          ${sn.withdrawn !== null && Math.abs(sn.withdrawn - sup.received) > 0.5 ? `<p class="mut" style="font-size:12.5px;margin:0 0 14px">The supplier shows ${inr(sn.withdrawn, 2)} withdrawn, and ${inr(sup.received, 2)} is recorded as received on the Bank tab (Money in, category <b>Supplier payout</b>). Record each withdrawal there when it reaches your bank.</p>` : ''}`;
-        })() : ''}
-        ${wtx.length ? `<details style="margin-bottom:14px"><summary style="cursor:pointer;font-weight:600">Wallet activity from Dropship India <span class="mut" style="font-weight:400;font-size:13px">· ${wtx.length} entries: recharges ${inr(wtx.filter(t => t.kind === 'recharge').reduce((a, t) => a + t.amount, 0))}, daily payouts ${inr(wtx.filter(t => t.kind === 'payout').reduce((a, t) => a + t.amount, 0))}</span></summary>
-          <div class="scroll"><table><thead><tr><th>Date</th><th>What</th><th>Status</th><th class="r">Amount</th></tr></thead><tbody>${wtx.map(t => `<tr><td>${when(t.at)}</td><td>${esc(t.description)}</td><td>${esc(t.status)}</td><td class="r ${t.kind === 'recharge' ? 'pos' : 'neg'}">${t.kind === 'recharge' ? '+' : '-'}${inr(t.amount)}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
-        <form class="form" id="snapform">
-          <label>Date<input type="date" id="sn-day" value="${today()}"></label>
-          <label>Current balance (₹)<input id="sn-bal" type="number" step="any"></label>
-          <label>Outstanding (₹)<input id="sn-out" type="number" step="any"></label>
-          <label>Payments till date (₹)<input id="sn-pay" type="number" step="any"></label>
-          <label>Withdrawn till date (₹)<input id="sn-wd" type="number" step="any"></label>
-          <button class="primary">Save these numbers</button>
-        </form>
-        ${snaps.length > 1 ? `<div class="scroll"><table><thead><tr><th>Date</th><th class="r">Current balance</th><th class="r">Outstanding</th><th class="r">Payments</th><th class="r">Withdrawn</th><th></th></tr></thead><tbody>${snaps.map(x => `
-          <tr><td>${x.day}</td><td class="r">${x.balance === null ? '–' : inr(x.balance, 2)}</td><td class="r">${x.outstanding === null ? '–' : inr(x.outstanding, 2)}</td><td class="r">${x.payments === null ? '–' : inr(x.payments, 2)}</td><td class="r">${x.withdrawn === null ? '–' : inr(x.withdrawn, 2)}</td><td><button class="link" data-snapdel="${x.id}">Delete</button></td></tr>`).join('')}</tbody></table></div>` : snaps.length ? `<p class="mut" style="font-size:12.5px;margin:0"><button class="link" data-snapdel="${snaps[0].id}" style="color:var(--muted)">Delete this entry</button></p>` : ''}
+      <div class="sect">Orders with Dropship India</div>
+      <div class="card"><div class="pipe" role="img" aria-label="Orders by status">${seg.filter(x => x[1]).map(([l, n, c]) => `<i style="width:${n / Math.max(1, o.total) * 100}%;background:${c}" title="${l}: ${n}"></i>`).join('')}</div>
+        <div class="pipekey">${seg.map(([l, n, c]) => `<span><i style="background:${c}"></i>${l}<b>${n}</b></span>`).join('')}</div>
+        <div class="mini"><div><span>Delivery rate (delivered of settled)</span><b class="${o.deliveryRate !== null && o.deliveryRate < 35 ? 'neg' : ''}">${o.deliveryRate === null ? '–' : o.deliveryRate.toFixed(0) + '%'}</b></div>
+          <div><span>Settled</span><b>${o.settled} <em>${o.delivered} delivered, ${o.rto} RTO</em></b></div><div><span>Still open</span><b>${o.open} <em>of ${o.total} orders</em></b></div></div></div>
+
+      <div class="sect">Money</div>
+      <div class="three">
+        <div class="card"><h2>Wallet: money in and out</h2><table><tbody>
+          ${row(`Your recharges <span class="mut">(${f.recharges})</span>`, sgn(f.recharged), 'pos')}
+          ${row(`Daily payouts that paid you <span class="mut">(${f.paidInCount})</span>`, sgn(f.paidIn), 'pos')}
+          ${row(`Daily payouts that charged you <span class="mut">(${f.chargedOutCount})</span>`, sgn(f.chargedOut), 'neg')}
+          ${row(`Withdrawn to your bank <span class="mut">(${f.withdrawals})</span>`, sgn(f.withdrawn), 'neg')}
+          ${row(d.allTime ? 'Wallet balance' : 'Net change in this period', inr(f.balance, 2), '', true)}</tbody></table>
+          <p class="mut" style="font-size:12px;margin:10px 0 0">${!d.allTime ? 'Pick All time to see it add up to the wallet balance.' : d.matches ? 'Adds up exactly to the balance Dropship India shows.' : `Dropship India shows ${inr(sn.balance, 2)}. A transaction may be missing from the last read.`}</p></div>
+        <div class="card"><h2>What your orders earned</h2><table><tbody>
+          ${row(`Delivered COD orders <span class="mut">(${b.codCount})</span><div class="mut" style="font-size:12px">Price minus product cost and COD fee</div>`, sgn(b.codEarned), 'pos')}
+          ${b.prepaidCount ? row(`Delivered prepaid orders <span class="mut">(${b.prepaidCount})</span><div class="mut" style="font-size:12px">You were paid directly, the supplier takes product cost</div>`, sgn(-b.prepaidCost), 'neg') : ''}
+          ${row(`RTO fees <span class="mut">(${b.rtoCount} returns)</span>`, sgn(-b.rtoFees), 'neg')}
+          ${row(d.product ? 'Earned from ' + esc(d.product) : 'Earned from Dropship India', inr(b.earned, 2), cls(b.earned), true)}
+          ${d.allTime && !d.product ? `${row('Settled in daily payouts', inr(b.settledSoFar, 2), 'mut')}${row('Outstanding, not paid yet', inr(b.outstanding, 2), 'mut')}${row('Still held by the supplier', inr(b.difference, 2), 'mut')}` : ''}</tbody></table>
+          <p class="mut" style="font-size:12px;margin:10px 0 0">Worked out from each order's price, product cost, COD fee and RTO fee${d.allTime ? '. The last line is what the supplier still keeps aside, usually ₹72 for each open order it holds.' : ', for orders placed in this period.'}</p></div>
       </div>
 
-      <div class="card" style="margin-top:22px"><h2>Payout history from Dropship India</h2>
-        <p class="mut" style="margin:-6px 0 14px;font-size:13px">Payouts from earlier statements. New daily payouts appear in <b>Wallet activity</b> above and in the wallet balance, which is read from the Dropship India Wallet page with each refresh. No file upload or download is needed.</p>
-        ${stmts.length ? `<div class="scroll"><table><thead><tr><th>Statement date</th><th>File</th><th class="r">Orders</th><th class="r">Base payout</th><th class="r">Extra hold</th><th class="r">Final adjusted payout</th><th></th></tr></thead><tbody>${stmts.map(t => `
-          <tr><td>${t.date}</td><td class="mut">${esc(t.name)}</td><td class="r">${t.orders}</td><td class="r">${signed(t.base, 2)}</td><td class="r">${signed(-t.extra_hold, 2)}</td><td class="r ${cls(t.final)}"><b>${signed(t.final, 2)}</b></td>
-          <td><button class="link" data-sdel-stmt="${t.id}" title="Remove this statement from the wallet. Order statuses it set stay as they are">Delete</button></td></tr>`).join('')}</tbody></table></div>`
-          : '<div class="empty" style="padding:22px">No statements yet.</div>'}
-        ${lat ? `<p class="mut" style="font-size:12.5px;margin:12px 0 0">Latest statement (${lat.date}): ${inr(lat.hold_current)} is held for open orders, up from ${inr(lat.hold_prev)}. The ${inr(lat.hold_current - lat.hold_prev)} increase is part of the final payout. A hold of ${inr(lat.hold_prev)} was already in place before this statement, so it is not in the wallet figure here. Add it as a charge below if your wallet should count it.</p>` : ''}
-      </div>
-      ${tips.map(t => `<div class="banner" style="margin-top:18px"><span>${t.text}</span>${t.button ? `<button data-tip="${t.key}" data-val="${Math.round(avgPen)}">${t.button}</button>` : ''}</div>`).join('')}
+      <div class="card" style="margin-top:22px"><h2>Daily payouts and withdrawals</h2><div class="scroll"><table><thead><tr><th>Date</th><th>What</th><th class="r">Amount${d.product ? ' <span class="mut">(all products)</span>' : ''}</th><th class="r">Delivered</th><th class="r">RTO</th><th class="r">Earned</th><th class="r">RTO fees</th><th class="r">Hold</th></tr></thead><tbody>
+        ${d.list.map(t => { const pay = t.kind === 'payout' && t.delivered !== null, earn = pay ? t.codCredit - t.prepaidCost : null;
+          return `<tr><td>${when(t.at)}</td><td>${t.kind === 'payout' ? (t.amount >= 0 ? 'Daily payout, paid you' : 'Daily payout, charged you') : KIND[t.kind] || esc(t.description)}${t.status && t.status !== 'COMPLETED' ? ` <span class="mut">(${esc(t.status.toLowerCase())})</span>` : ''}</td>
+          <td class="r ${t.amount >= 0 ? 'pos' : 'neg'}"><b>${sgn(t.amount)}</b></td>
+          <td class="r">${pay ? `<b>${t.delivered}</b>` : '<span class="mut">–</span>'}</td><td class="r">${pay ? `<b>${t.rto}</b>` : '<span class="mut">–</span>'}</td>
+          <td class="r ${pay && earn ? cls(earn) : 'mut'}">${pay ? sgn(earn) : '–'}</td><td class="r ${pay && t.rtoFees ? 'neg' : 'mut'}">${pay ? sgn(-t.rtoFees) : '–'}</td>
+          <td class="r ${pay && t.holdChange ? cls(t.holdChange) : 'mut'}" title="${pay && t.hold !== null ? 'Held after this payout: ' + inr(t.hold) : ''}">${pay ? (t.holdChange ? sgn(t.holdChange) : '–') : '–'}</td>
+</tr>`; }).join('')}</tbody></table></div>
+        <p class="mut" style="font-size:12px;margin:10px 0 0">Each payout = earned on deliveries (your margin minus COD charge on COD orders, minus product cost on prepaid ones) − RTO fees ± hold for open orders. Read from the payout statement linked on the Wallet page.</p></div>
 
-      ${sorders.length ? `<div class="card" style="margin-top:22px"><h2>Orders in the statements</h2>
-        <div class="form"><label style="flex:1;min-width:240px">Search<input id="sup-q" type="search" placeholder="Order, product, state, status…" autocomplete="off" style="width:100%"></label><span class="mut" id="sup-count"></span></div>
-        <div class="scroll"><table><thead><tr><th>Order</th><th>Status date</th><th>Product</th><th>Supplier status</th><th>Dashboard shows</th><th class="r">Order amount</th><th class="r">Your margin</th><th class="r">Penalty</th><th>State</th></tr></thead><tbody id="sup-body"></tbody></table></div></div>` : ''}
-
-      <div class="card" style="margin-top:22px"><h2>Charges you enter by hand</h2>
-        <form class="form" id="sform">
-          <label>Date<input type="date" id="s-day" value="${today()}"></label>
-          <label>Charge<select id="s-type">${CHARGE_TYPES.map(t => `<option>${t}</option>`).join('')}</select></label>
-          <label>Amount (₹)<input id="s-amt" type="number" min="0.01" step="any" required></label>
-          <label>Order (optional)<input id="s-order" placeholder="e.g. #W1001040" style="min-width:140px"></label>
-          <label>Note<input id="s-note" placeholder="Optional"></label>
-          <button class="primary">Add charge</button>
-        </form>
-        ${charges.length ? `<div class="scroll" style="max-height:300px;overflow-y:auto"><table><thead><tr><th>Date</th><th>Charge</th><th>Order</th><th>Note</th><th class="r">Amount</th><th></th></tr></thead><tbody>${charges.map(c => `
-          <tr><td>${c.day}</td><td>${esc(c.type)}</td><td>${c.orderRef ? esc(c.orderRef) : '<span class="mut">–</span>'}</td><td class="mut">${esc(c.note || '')}</td><td class="r neg">-${inr(c.amount, 2)}</td><td><button class="link" data-sdel="${c.id}">Delete</button></td></tr>`).join('')}</tbody></table></div>`
-          : '<div class="mut" style="font-size:13px">No charges yet. Use this for anything the supplier takes that is not in a payout file.</div>'}
-        <p class="mut" style="font-size:12px;margin:12px 0 0">Charges the payout file already covers (like RTO penalties) should not be entered again here.</p>
-      </div>`;
-
-    $('#snapform').onsubmit = async e => {
-      e.preventDefault();
-      const r = await api('/supplier-snapshots', { method: 'POST', body: { day: $('#sn-day').value, balance: $('#sn-bal').value, outstanding: $('#sn-out').value, payments: $('#sn-pay').value, withdrawn: $('#sn-wd').value } });
-      render();
-    };
-    el.querySelectorAll('button[data-snapdel]').forEach(b => b.onclick = async () => { await api('/supplier-snapshots/' + b.dataset.snapdel, { method: 'DELETE' }); render(); });
-    el.querySelectorAll('button[data-match]').forEach(b => b.onclick = async () => { await api('/settings', { method: 'PUT', body: { supplier_adjust: Number(b.dataset.match).toFixed(2) } }); render(); });
-
-    el.querySelectorAll('button[data-sdel-stmt]').forEach(b => b.onclick = async () => { supMsg = null; await api('/supplier/statements/' + b.dataset.sdelStmt, { method: 'DELETE' }); render(); });
-    el.querySelectorAll('button[data-tip]').forEach(b => b.onclick = async () => { await api('/settings', { method: 'PUT', body: { supplier_rto_charge: b.dataset.val, return_ship: b.dataset.val } }); render(); });
-
-    // orders table with search
-    const draw = () => {
-      const body = $('#sup-body'); if (!body) return;
-      const t = ($('#sup-q').value || '').toLowerCase().split(/\s+/).filter(Boolean);
-      const rows = sorders.filter(o => t.every(w => [o.order_name, o.product, o.state, o.status, o.dashboard_status ? STATUS_LABEL[o.dashboard_status] : 'not found'].join(' ').toLowerCase().includes(w)));
-      $('#sup-count').textContent = rows.length + ' orders';
-      const cls2 = st => /rto|rvp|return/i.test(st) ? 'rto' : /deliver/i.test(st) ? 'delivered' : 'cancelled';
-      body.innerHTML = rows.map(o => `<tr><td>${esc(o.order_name)}</td><td>${(o.status_date || '').slice(0, 10)}</td><td>${esc(o.product)}</td><td><span class="pill ${cls2(o.status)}">${esc(o.status)}</span></td>
-        <td>${o.dashboard_status ? `<span class="pill ${o.dashboard_status}">${STATUS_LABEL[o.dashboard_status]}</span>` : '<span class="mut">Not in dashboard</span>'}</td>
-        <td class="r">${inr(o.amount)}</td><td class="r">${inr(o.ds_margin)}</td><td class="r ${o.rto_penalty + o.rvp_penalty ? 'neg' : 'mut'}">${o.rto_penalty + o.rvp_penalty ? '-' + inr(o.rto_penalty + o.rvp_penalty) : '–'}</td><td>${esc(o.state || '')}</td></tr>`).join('');
-    };
-    if ($('#sup-q')) { $('#sup-q').addEventListener('input', draw); draw(); }
-
-    // charges you enter
-    $('#sform').onsubmit = async e => {
-      e.preventDefault();
-      await api('/supplier-charges', { method: 'POST', body: { day: $('#s-day').value, type: $('#s-type').value, amount: $('#s-amt').value, orderRef: $('#s-order').value, note: $('#s-note').value } });
-      render();
-    };
-    el.querySelectorAll('button[data-sdel]').forEach(b => b.onclick = async () => { await api('/supplier-charges/' + b.dataset.sdel, { method: 'DELETE' }); render(); });
+      ${stmts.length ? `<details class="card" style="margin-top:22px"><summary style="cursor:pointer;font-weight:600">Older payout statements <span class="mut" style="font-weight:400;font-size:13px">· ${stmts.length}, order by order up to ${stmts[0].date}</span></summary>
+        <div class="scroll" style="margin-top:10px"><table><thead><tr><th>Statement</th><th class="r">Orders</th><th class="r">Base payout</th><th class="r">Hold change</th><th class="r">Final</th></tr></thead><tbody>${stmts.map(x => `<tr><td>${x.date}</td><td class="r">${x.orders}</td><td class="r ${cls(x.base)}">${sgn(x.base)}</td><td class="r mut">${sgn(-x.extra_hold)}</td><td class="r"><b>${sgn(x.final)}</b></td></tr>`).join('')}</tbody></table></div></details>` : ''}`;
+    bindFilterBar(el, sel => { supSel = sel; render(); });
+    bindPick();
   },
 
   async products(el) {
@@ -704,13 +917,13 @@ const views = {
       ${un && un.orders ? card(un) : ''}${d.rows.filter(r => r.name !== 'Unassigned').map(card).join('')}
       <details class="card" style="margin-top:18px"><summary style="cursor:pointer;font-weight:600;font-size:15px">Products and keywords <span class="mut" style="font-weight:400;font-size:13px">· add each new product once</span></summary>
         <p class="mut" style="font-size:13px;margin:10px 0">An order joins a product when its Shopify title contains one of the title keywords. An ad campaign joins when its name contains a campaign keyword. The first matching product wins. Separate keywords with commas. Cost is what you pay the supplier per unit; leave it empty to use the cost from Settings. RTO fee is what the supplier charges when this product comes back; leave it empty to use the Settings fee.</p>
-        <div class="scroll"><table><thead><tr><th>Product</th><th>Order title keywords</th><th>Campaign keywords</th><th>Cost ₹</th><th>RTO fee ₹</th></tr></thead><tbody>
-        ${[...cfg.products, { name: '', titles: [], campaigns: [], cost: null, rto: null }].map(p => `<tr class="pg"><td><input class="pn" value="${esc(p.name)}" placeholder="New product"></td><td><input class="pt" value="${esc(p.titles.join(', '))}"></td><td><input class="pc" value="${esc(p.campaigns.join(', '))}"></td><td><input class="pk" type="number" style="width:90px" value="${p.cost ?? ''}"></td><td><input class="pr" type="number" style="width:90px" placeholder="${cfgRto}" value="${p.rto ?? ''}"></td></tr>`).join('')}</tbody></table></div>
+        <div class="scroll"><table><thead><tr><th>Product</th><th>Order title keywords</th><th>Campaign keywords</th><th>Cost ₹</th><th>RTO fee ₹</th><th>Supplier</th></tr></thead><tbody>
+        ${[...cfg.products, { name: '', titles: [], campaigns: [], cost: null, rto: null, supplier: '' }].map(p => `<tr class="pg"><td><input class="pn" value="${esc(p.name)}" placeholder="New product"></td><td><input class="pt" value="${esc(p.titles.join(', '))}"></td><td><input class="pc" value="${esc(p.campaigns.join(', '))}"></td><td><input class="pk" type="number" style="width:90px" value="${p.cost ?? ''}"></td><td><input class="pr" type="number" style="width:90px" placeholder="${cfgRto}" value="${p.rto ?? ''}"></td><td><input class="psu" style="width:130px" placeholder="e.g. Shipeaso" value="${esc(p.supplier || '')}"></td></tr>`).join('')}</tbody></table></div>
         <p style="margin:12px 0 0"><button id="pg-save">Save</button></p></details>`;
     bindFilterBar(el, sel => { prodSel = sel; render(); });
     $('#pg-save').onclick = async () => {
       const split = v => v.split(',').map(x => x.trim()).filter(Boolean);
-      const products = [...el.querySelectorAll('tr.pg')].map(r => ({ name: r.querySelector('.pn').value.trim(), titles: split(r.querySelector('.pt').value), campaigns: split(r.querySelector('.pc').value), cost: r.querySelector('.pk').value, rto: r.querySelector('.pr').value }));
+      const products = [...el.querySelectorAll('tr.pg')].map(r => ({ name: r.querySelector('.pn').value.trim(), titles: split(r.querySelector('.pt').value), campaigns: split(r.querySelector('.pc').value), cost: r.querySelector('.pk').value, rto: r.querySelector('.pr').value, supplier: r.querySelector('.psu').value.trim() }));
       await api('/products-tracker/config', { method: 'PUT', body: { products } }); window.__prodNames = null; render();
     };
   },
@@ -847,8 +1060,8 @@ const views = {
         get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch { return d; } },
         set(k, v) { try { localStorage.setItem(k, v); } catch { /* storage blocked: the setting just won't be remembered */ } }
       };
-      // Same as the active store codes: PREPAID10 (10%) on the Touch-Up Roller, PREPAID100 (Rs 100 off) on everything else
-      const saving = o => ((o.product || '').toLowerCase().includes('touch-up roller') ? Math.round(o.total * 0.1) : 100);
+      // Same as the store's Pay Online buttons: PREPAID100 (Rs 100 off) on every product
+      const saving = () => 100;
       const phone10 = p => { let d = String(p || '').replace(/\D/g, ''); if (d.length === 12 && d.startsWith('91')) d = d.slice(2); else if (d.length === 11 && d.startsWith('0')) d = d.slice(1); return /^[6-9]\d{9}$/.test(d) ? d : ''; };
       let sent = new Set(); try { sent = new Set(JSON.parse(store.get(SENT_KEY, '[]'))); } catch { /* start fresh */ }
       const list = all.filter(o => o.payment === 'cod' && o.status === 'new' && phone10(o.phone))
@@ -930,28 +1143,29 @@ const views = {
     svg += '</svg>';
 
     el.innerHTML = filterBar(sel, rangeLabel) + `
-      <div class="card" style="margin-bottom:16px"><h2>Update Meta data</h2>
+      ${status.connections.meta ? `<p class="mut" style="font-size:12.5px;margin:0 0 14px"><span class="pos">●</span> Connected to Meta. Spend, clicks and purchases update automatically every ${status.syncMinutes} minutes, or press Sync now.</p>` : `<div class="card" style="margin-bottom:16px"><h2>Update Meta data</h2>
         <p class="mut" style="margin:0 0 10px">Export from Ads Manager with the breakdown set to <b>Day</b> and these columns: <b>Campaign name, Amount spent, Impressions, Link clicks, Reach, Purchases, Purchases conversion value</b>. Re-importing a day updates it.</p>
-        <div class="form" style="margin:0"><input type="file" id="mcsv" accept=".csv,text/csv,.txt"><span id="mmsg" class="mut"></span></div></div>
-      ${!has ? `<div class="banner"><span>Only spend is stored so far. Import a CSV that includes impressions and clicks to see CTR, CPC, CPM and ROAS.</span></div>` : ''}
+        <div class="form" style="margin:0"><input type="file" id="mcsv" accept=".csv,text/csv,.txt"><span id="mmsg" class="mut"></span></div></div>`}
+      ${!has && !status.connections.meta ? `<div class="banner"><span>Only spend is stored so far. Import a CSV that includes impressions and clicks to see CTR, CPC, CPM and ROAS.</span></div>` : ''}
       <div class="kpis">
         ${tile('Spend', rs(t.spend), `${d.gstClaim ? '' : `+ ${rs(t.gst_amount)} GST (${d.gst}%) = ${rs(t.total_cost)} total · `}${rangeLabel}`)}
         ${tile('Impressions', f(t.impressions), T.freq ? `Frequency ${f(T.freq, 2)}` : 'Not in import')}
         ${tile('CTR (link)', T.ctr === null ? '–' : f(T.ctr, 2) + '%', `${f(t.clicks)} link clicks`)}
         ${tile('CPC', rs(T.cpc, 2), 'Spend per link click')}
         ${tile('CPM', rs(T.cpm, 2), 'Spend per 1,000 impressions')}
-        ${tile('Purchases', f(t.purchases), `Cost per purchase ${rs(T.cpp, 2)}`)}
+        ${tile('Purchases', f(t.purchases), 'Reported by Meta')}
+        ${tile('CPP (cost per purchase)', rs(T.cpp, 2), `Without GST · with ${d.gst}% GST ${rs(T.cpp === null ? null : T.cpp * (1 + d.gst / 100), 2)}`)}
         ${tile('Meta ROAS', T.roas === null ? '–' : f(T.roas, 2) + 'x', `Reported purchase value ${rs(t.value)}`)}
         ${tile('Blended ROAS', d.blended.roas ? f(d.blended.roas, 2) + 'x' : '–', `Shopify sales ${rs(d.blended.sales)} ÷ spend`)}
       </div>
       <div class="card" style="margin-bottom:16px"><h2>Daily spend and Meta-reported purchase value</h2>
         <div class="legend"><span><i style="background:var(--bar)"></i>Spend</span><span><i style="background:var(--good)"></i>Purchase value</span></div>${svg}
         <p class="mut" style="font-size:12px;margin:8px 0 0">Meta ROAS comes from Meta's own attribution. Blended ROAS uses your actual Shopify sales, so it includes orders Meta didn't claim and counts COD orders that never arrived. Compare the two.</p></div>
-      <div class="card" style="margin-bottom:16px"><h2>Day by day</h2><div class="scroll">${d.daily.length ? `<table><thead><tr><th>Date</th><th class="r">Spend</th>${d.gstClaim ? '' : `<th class="r">GST ${d.gst}%</th><th class="r">Total cost</th>`}<th class="r">Impr.</th><th class="r">CTR</th><th class="r">CPC</th><th class="r">CPM</th><th class="r">Purchases</th><th class="r">Cost / purchase</th><th class="r">ROAS</th></tr></thead><tbody>${[...d.daily].reverse().map(r => { const m = calc(r); return `
-        <tr><td>${r.day}</td><td class="r">${rs(r.spend)}</td>${d.gstClaim ? '' : `<td class="r mut">${rs(r.gst_amount, 2)}</td><td class="r">${rs(r.total_cost)}</td>`}<td class="r">${f(r.impressions)}</td><td class="r">${m.ctr === null ? '–' : f(m.ctr, 2) + '%'}</td><td class="r">${rs(m.cpc, 2)}</td><td class="r">${rs(m.cpm, 2)}</td><td class="r">${f(r.purchases)}</td><td class="r">${rs(m.cpp, 2)}</td><td class="r"><b>${m.roas === null ? '–' : f(m.roas, 2) + 'x'}</b></td></tr>`; }).join('')}</tbody></table>` : '<div class="empty">No Meta data for this period.</div>'}</div></div>
-      <div class="card"><h2>By campaign</h2><div class="scroll">${d.campaigns.length ? `<table><thead><tr><th>Campaign</th><th class="r">Spend</th>${d.gstClaim ? '' : `<th class="r">GST ${d.gst}%</th><th class="r">Total cost</th>`}<th class="r">Impr.</th><th class="r">CTR</th><th class="r">CPC</th><th class="r">CPM</th><th class="r">Purchases</th><th class="r">Cost / purchase</th><th class="r">ROAS</th></tr></thead><tbody>${d.campaigns.map(c => { const m = calc(c); return `
-        <tr><td>${esc(c.campaign)}</td><td class="r">${rs(c.spend)}</td>${d.gstClaim ? '' : `<td class="r mut">${rs(c.gst_amount, 2)}</td><td class="r">${rs(c.total_cost)}</td>`}<td class="r">${f(c.impressions)}</td><td class="r">${m.ctr === null ? '–' : f(m.ctr, 2) + '%'}</td><td class="r">${rs(m.cpc, 2)}</td><td class="r">${rs(m.cpm, 2)}</td><td class="r">${f(c.purchases)}</td><td class="r">${rs(m.cpp, 2)}</td><td class="r"><b>${m.roas === null ? '–' : f(m.roas, 2) + 'x'}</b></td></tr>`; }).join('')}
-        <tr style="font-weight:600"><td>Total</td><td class="r">${rs(t.spend)}</td>${d.gstClaim ? '' : `<td class="r">${rs(t.gst_amount, 2)}</td><td class="r">${rs(t.total_cost)}</td>`}<td class="r">${f(t.impressions)}</td><td class="r">${T.ctr === null ? '–' : f(T.ctr, 2) + '%'}</td><td class="r">${rs(T.cpc, 2)}</td><td class="r">${rs(T.cpm, 2)}</td><td class="r">${f(t.purchases)}</td><td class="r">${rs(T.cpp, 2)}</td><td class="r">${T.roas === null ? '–' : f(T.roas, 2) + 'x'}</td></tr></tbody></table>` : '<div class="empty">No Meta data in this range.</div>'}</div></div>`;
+      <div class="card" style="margin-bottom:16px"><h2>Day by day</h2><div class="scroll">${d.daily.length ? `<table><thead><tr><th>Date</th><th class="r">Spend</th>${d.gstClaim ? '' : `<th class="r">GST ${d.gst}%</th><th class="r">Total cost</th>`}<th class="r">Impr.</th><th class="r">CTR</th><th class="r">CPC</th><th class="r">CPM</th><th class="r">Purchases</th><th class="r" title="Cost per purchase: spend ÷ purchases Meta reports">CPP <span class="mut">ex GST</span></th><th class="r" title="Cost per purchase including GST on ads">CPP <span class="mut">incl. GST</span></th><th class="r">ROAS</th></tr></thead><tbody>${[...d.daily].reverse().map(r => { const m = calc(r); return `
+        <tr><td>${r.day}</td><td class="r">${rs(r.spend)}</td>${d.gstClaim ? '' : `<td class="r mut">${rs(r.gst_amount, 2)}</td><td class="r">${rs(r.total_cost)}</td>`}<td class="r">${f(r.impressions)}</td><td class="r">${m.ctr === null ? '–' : f(m.ctr, 2) + '%'}</td><td class="r">${rs(m.cpc, 2)}</td><td class="r">${rs(m.cpm, 2)}</td><td class="r">${f(r.purchases)}</td><td class="r">${rs(m.cpp, 2)}</td><td class="r">${rs(m.cpp === null ? null : m.cpp * (1 + d.gst / 100), 2)}</td><td class="r"><b>${m.roas === null ? '–' : f(m.roas, 2) + 'x'}</b></td></tr>`; }).join('')}</tbody></table>` : '<div class="empty">No Meta data for this period.</div>'}</div></div>
+      <div class="card"><h2>By campaign</h2><div class="scroll">${d.campaigns.length ? `<table><thead><tr><th>Campaign</th><th class="r">Spend</th>${d.gstClaim ? '' : `<th class="r">GST ${d.gst}%</th><th class="r">Total cost</th>`}<th class="r">Impr.</th><th class="r">CTR</th><th class="r">CPC</th><th class="r">CPM</th><th class="r">Purchases</th><th class="r" title="Cost per purchase: spend ÷ purchases Meta reports">CPP <span class="mut">ex GST</span></th><th class="r" title="Cost per purchase including GST on ads">CPP <span class="mut">incl. GST</span></th><th class="r">ROAS</th></tr></thead><tbody>${d.campaigns.map(c => { const m = calc(c); return `
+        <tr><td>${esc(c.campaign)}</td><td class="r">${rs(c.spend)}</td>${d.gstClaim ? '' : `<td class="r mut">${rs(c.gst_amount, 2)}</td><td class="r">${rs(c.total_cost)}</td>`}<td class="r">${f(c.impressions)}</td><td class="r">${m.ctr === null ? '–' : f(m.ctr, 2) + '%'}</td><td class="r">${rs(m.cpc, 2)}</td><td class="r">${rs(m.cpm, 2)}</td><td class="r">${f(c.purchases)}</td><td class="r">${rs(m.cpp, 2)}</td><td class="r">${rs(m.cpp === null ? null : m.cpp * (1 + d.gst / 100), 2)}</td><td class="r"><b>${m.roas === null ? '–' : f(m.roas, 2) + 'x'}</b></td></tr>`; }).join('')}
+        <tr style="font-weight:600"><td>Total</td><td class="r">${rs(t.spend)}</td>${d.gstClaim ? '' : `<td class="r">${rs(t.gst_amount, 2)}</td><td class="r">${rs(t.total_cost)}</td>`}<td class="r">${f(t.impressions)}</td><td class="r">${T.ctr === null ? '–' : f(T.ctr, 2) + '%'}</td><td class="r">${rs(T.cpc, 2)}</td><td class="r">${rs(T.cpm, 2)}</td><td class="r">${f(t.purchases)}</td><td class="r">${rs(T.cpp, 2)}</td><td class="r">${rs(T.cpp === null ? null : T.cpp * (1 + d.gst / 100), 2)}</td><td class="r">${T.roas === null ? '–' : f(T.roas, 2) + 'x'}</td></tr></tbody></table>` : '<div class="empty">No Meta data in this range.</div>'}</div></div>`;
     { // spend outside Meta (Google ads, one-off charges), kept here so there is one place for all ad spend
       const all = await api('/ads?days=0'), man = all.filter(r => r.source === 'manual');
       const box = document.createElement('details'); box.className = 'card'; box.style.marginTop = '18px';
@@ -964,14 +1178,82 @@ const views = {
       box.querySelectorAll('button[data-d]').forEach(b => b.onclick = async () => { await api(`/ads?day=${b.dataset.d}&campaign=${encodeURIComponent(b.dataset.c)}`, { method: 'DELETE' }); render(); });
     }
     bindFilterBar(el, s => { metaSel = s; render(); });
-    $('#mcsv').onchange = e => { const file = e.target.files[0]; if (file) importCsvFile(file, $('#mmsg'), render); };
+    if ($('#mcsv')) $('#mcsv').onchange = e => { const file = e.target.files[0]; if (file) importCsvFile(file, $('#mmsg'), render); };
   },
 
   async bank(el) {
-    const [rows, fund] = await Promise.all([api('/bank?' + filterQuery(bankSel)), api('/meta-funds')]);
+    const L = await api('/bank/ledger?' + filterQuery(bankSel));
+    const tile = (k, v, c = '') => `<div class="kpi ${c}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+    const QUICK = [['Meta recharge', 'out', 'Ads'], ['Supplier paid me', 'in', 'Supplier payout'], ['Razorpay paid me', 'in', 'Gateway payout'], ['I paid supplier', 'out', 'Supplier'], ['Other money in', 'in', 'Other'], ['Other money out', 'out', 'Other']];
+    el.innerHTML = `
+      <div class="card" style="margin-bottom:16px"><h2>Your bank balance</h2>
+        <p style="font-size:34px;font-weight:700;margin:0 0 4px" class="${L.now < 0 ? 'neg' : ''}">${inr(L.now)}</p>
+        <p class="mut" style="margin:0 0 12px;font-size:13px">${L.checked ? `Last matched with your bank on ${L.checked.day} at ${inr(L.checked.balance)}.` : 'Not matched with your bank yet.'}</p>
+        <div class="form" style="margin:0"><label>What does your bank show today? (₹)<input id="real" type="number" step="0.01" placeholder="Type the balance from your bank app"></label><button id="bcheck">Check</button></div>
+        <div id="checkout"></div></div>
+      <div class="card" style="margin-bottom:16px"><h2 id="ftitle">Add money in or out</h2>
+        <div class="form" style="margin:0 0 12px">${QUICK.map(([l], i) => `<button type="button" data-q="${i}">${l}</button>`).join('')}</div>
+        <form class="form" id="bform" style="margin:0">
+          <label>Date<input type="date" id="b-day" value="${today()}" required></label>
+          <label>Type<select id="b-type"><option value="out">Money out</option><option value="in">Money in</option></select></label>
+          <label>Amount (₹)<input id="b-amt" type="number" min="0.01" step="0.01" required></label>
+          <label>Category<select id="b-cat">${L.categories.map(c => `<option${c === 'Other' ? ' selected' : ''}>${c}</option>`).join('')}</select></label>
+          <label>Note<input id="b-note" placeholder="Optional"></label>
+          <button class="primary" id="b-go">Add</button><button type="button" id="b-cancel" hidden>Cancel</button></form>
+        <p class="neg" id="b-err" style="margin:8px 0 0"></p></div>
+      ${filterBar(bankSel, filterLabel(bankSel))}
+      <div class="card" style="margin-bottom:16px"><h2>Statement</h2>
+        <div class="kpis" style="margin-bottom:12px">${tile('Opening balance', inr(L.opening))}${tile('Money in', inr(L.moneyIn), 'good')}${tile('Money out', inr(L.moneyOut), 'bad')}${tile('Closing balance', inr(L.closing))}</div>
+        <div class="scroll">${L.rows.length ? `<table><thead><tr><th>Date</th><th>Details</th><th class="r">Amount</th><th class="r">Balance</th></tr></thead><tbody>${L.rows.map(r =>
+          `<tr><td style="white-space:nowrap">${new Date(r.day).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', timeZone: 'UTC' })}</td><td style="white-space:normal"><b>${esc(r.category)}</b>${r.source === 'dropship' ? ' <span class="mut">(added automatically)</span>' : ''}<br><span class="mut" style="font-size:12px">${esc(r.note)}</span><br><button class="link" data-edit="${r.id}">Edit</button>${r.source === 'dropship' ? '' : ` <button class="link" data-del="${r.id}">Delete</button>`}</td>
+           <td class="r ${r.type === 'in' ? 'pos' : 'neg'}" style="white-space:nowrap">${r.type === 'in' ? '+' : '-'}${inr(r.amount)}</td><td class="r" style="white-space:nowrap"><b>${inr(r.balance)}</b></td></tr>`).join('')}</tbody></table>` : '<div class="empty">No entries in this date range.</div>'}</div></div>
+      <div class="card" style="margin-bottom:16px" id="acct"></div>`;
+
+    const post = (path, body) => api('/bank/' + path, { method: 'POST', body });
+    let editing = 0;
+    const fill = (r, title) => {
+      editing = r.id || 0;
+      $('#b-day').value = r.day || today(); $('#b-type').value = r.type; $('#b-cat').value = r.category; $('#b-amt').value = r.amount ?? ''; $('#b-note').value = r.note || '';
+      $('#ftitle').textContent = title; $('#b-go').textContent = editing ? 'Save change' : 'Add'; $('#b-cancel').hidden = false;
+      $('#bform').scrollIntoView({ block: 'center' }); $('#b-amt').focus({ preventScroll: true });
+    };
+    el.querySelectorAll('button[data-q]').forEach(btn => btn.onclick = () => { const [l, type, category] = QUICK[btn.dataset.q]; fill({ type, category }, l); });
+    el.querySelectorAll('button[data-edit]').forEach(btn => btn.onclick = () => fill(L.rows.find(r => r.id === +btn.dataset.edit), 'Edit entry'));
+    el.querySelectorAll('button[data-del]').forEach(btn => btn.onclick = async () => {
+      const r = L.rows.find(x => x.id === +btn.dataset.del);
+      if (confirm(`Delete ${inr(r.amount)} ${r.category} on ${r.day}?`)) { await api('/bank/' + r.id, { method: 'DELETE' }); render(); }
+    });
+    $('#b-cancel').onclick = () => render();
+    $('#bform').onsubmit = async e => {
+      e.preventDefault();
+      const body = { id: editing, day: $('#b-day').value, type: $('#b-type').value, amount: $('#b-amt').value, category: $('#b-cat').value, note: $('#b-note').value };
+      // The same amount on nearly the same day is usually the same payment typed twice
+      const twin = !editing && L.rows.find(r => r.type === body.type && Math.abs(r.amount - body.amount) < 0.005 && Math.abs(Date.parse(r.day) - Date.parse(body.day)) <= 2 * 864e5);
+      if (twin && !confirm(`${inr(twin.amount)} ${twin.category} is already entered on ${twin.day}. Add another one?`)) return;
+      const r = await post('entry', body);
+      if (!r.ok) { $('#b-err').textContent = r.error; return; }
+      render();
+    };
+    $('#bcheck').onclick = () => {
+      const actual = $('#real').value, out = $('#checkout');
+      if (actual === '') { out.innerHTML = '<p class="neg">Type the balance your bank shows.</p>'; return; }
+      const diff = Math.round((actual - L.now) * 100) / 100;
+      const done = async action => { const r = await post('check', { actual, action }); if (r.ok) render(); else out.innerHTML = `<p class="neg">${esc(r.error)}</p>`; };
+      if (!diff) { done(); return; }
+      out.innerHTML = `<p style="margin:12px 0 6px">Your bank has <b>${inr(Math.abs(diff))} ${diff > 0 ? 'more' : 'less'}</b> than the dashboard. ${diff > 0 ? 'Money in is missing, or money out was entered twice.' : 'Money out is missing, or money in was entered twice.'}</p>
+        <p class="mut" style="margin:0 0 10px;font-size:13px">${L.checked ? `Check entries dated ${L.checked.day} or later.` : 'First time? Use "Set as my starting balance".'}</p>
+        <div class="form" style="margin:0">${L.checked ? '' : '<button class="primary" data-a="start">Set as my starting balance</button>'}<button data-a="adjust">Add ${inr(Math.abs(diff))} as an adjustment</button></div>`;
+      out.querySelectorAll('button[data-a]').forEach(btn => btn.onclick = () => done(btn.dataset.a));
+    };
+    bindFilterBar(el, s => { bankSel = s; render(); });
+    await accountCard();
+  },
+
+  async metaacct(el) {
+    const fund = await api('/meta-funds');
     const lowDays = fund.daysLeft !== null && fund.daysLeft < 2;
     const fundTile = (k, v, n = '', c = '') => `<div class="kpi ${c}"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n}</div></div>`;
-    const fundBox = `<div class="card" style="margin-bottom:16px"><h2>Meta ad funds (prepaid, all time)</h2>
+    const fundBox = `<div class="card" style="margin-bottom:16px"><h2>Meta ad account (prepaid, all time)</h2>
       <div class="kpis" style="margin-bottom:10px">
         ${fundTile('Recharged from bank', inr(fund.recharged), `${fund.recharges} recharge${fund.recharges === 1 ? '' : 's'}${fund.lastRecharge ? ', last on ' + fund.lastRecharge : ''}${fund.opening ? ' · plus ' + inr(fund.opening) + ' opening balance' : ''}`)}
         ${fundTile('Used by Meta, incl. GST', inr(fund.used), `Spend from your Meta data plus ${fund.gst}% GST`)}
@@ -979,30 +1261,27 @@ const views = {
         ${fundTile('Check', fund.balance < 0 ? 'Recharge missing?' : 'Compare', 'Balance left should match "available after your next balance payment" in Meta billing (Funds minus Outstanding balance). A gap means a recharge not entered here, or spend not imported yet.')}
       </div>
       <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:0 0 12px"><label>Match to Meta: "available after your next balance payment" (₹)<input id="mf-actual" type="number" step="0.01" placeholder="e.g. 5141.46" style="width:190px"></label><button id="mf-match">Match balance to Meta</button><span class="mut" style="font-size:12px;max-width:430px">Open Meta billing, copy that number, press the button. It corrects the opening balance so the dashboard equals Meta now, then keeps counting. Best right after a Meta refresh.</span></div>
-      <p class="mut" style="font-size:12px;margin:0">Enter each recharge below as <b>Money out</b> with category <b>Ads</b>. Do not enter Meta's daily deductions: they come from the spend data. Money already in your Meta account before you started: set it in <a href="#settings">Settings</a>.</p></div>`;
-    const cats = ['COD remittance', 'Supplier payout', 'Gateway payout', 'Owner capital', 'Refund received', 'Ads', 'Supplier', 'Courier', 'Tools', 'Salary', 'Withdrawal', 'Other'];
-    const inn = rows.filter(r => r.type === 'in').reduce((a, r) => a + r.amount, 0), out = rows.filter(r => r.type === 'out').reduce((a, r) => a + r.amount, 0);
-    el.innerHTML = fundBox + filterBar(bankSel, filterLabel(bankSel)) + `<div class="card"><h2>Add bank entry</h2><form class="form" id="bform">
-      <label>Date<input type="date" id="b-day" value="${today()}"></label>
-      <label>Type<select id="b-type"><option value="in">Money in</option><option value="out">Money out</option></select></label>
-      <label>Amount (₹)<input id="b-amt" type="number" min="1" step="any" required></label>
-      <label>Category<select id="b-cat">${cats.map(c => `<option>${c}</option>`).join('')}</select></label>
-      <label>Note<input id="b-note" placeholder="Optional"></label>
-      <button class="primary">Add</button></form>
-      <p class="mut" style="margin:0 0 12px">This range: in <b class="pos">${inr(inn)}</b>, out <b class="neg">${inr(out)}</b>, net <b>${inr(inn - out)}</b></p>
-      <div class="scroll">${rows.length ? `<table><thead><tr><th>Date</th><th>Category</th><th>Note</th><th class="r">Amount</th><th></th></tr></thead><tbody>${rows.map(r =>
-        `<tr><td>${r.day}</td><td>${esc(r.category)}</td><td class="mut">${esc(r.note)}</td><td class="r ${r.type === 'in' ? 'pos' : 'neg'}">${r.type === 'in' ? '+' : '-'}${inr(r.amount)}</td><td><button class="link" data-id="${r.id}">Delete</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty">No bank entries yet.</div>'}</div></div>`;
-    $('#bform').onsubmit = async e => {
+      <p class="mut" style="font-size:12px;margin:0">Add each recharge below; it also comes off your bank balance. Do not enter Meta's daily deductions: they come from the spend data. Money already in your Meta account before you started: set it in <a href="#settings">Settings</a>.</p></div>`;
+    el.innerHTML = fundBox + `
+      <div class="card" style="margin-bottom:16px"><h2>Add a recharge</h2><form class="form" id="mform" style="margin:0">
+        <label>Date<input type="date" id="m-day" value="${today()}" required></label>
+        <label>Amount your bank paid (₹)<input id="m-amt" type="number" min="1" step="0.01" required></label>
+        <button class="primary">Add recharge</button></form><p class="neg" id="m-err" style="margin:8px 0 0"></p></div>
+      <div class="card"><h2>Meta account statement</h2><div class="scroll">${fund.days.length ? `<table><thead><tr><th>Date</th><th class="r">Recharged</th><th class="r">Spent, incl. GST</th><th class="r">Balance</th></tr></thead><tbody>${fund.days.map(d =>
+        `<tr><td style="white-space:nowrap">${new Date(d.day).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', timeZone: 'UTC' })}</td><td class="r pos">${d.recharged ? '+' + inr(d.recharged) : ''}</td><td class="r neg">${d.spend ? '-' + inr(d.spend) : ''}</td><td class="r"><b>${inr(d.balance)}</b></td></tr>`).join('')}</tbody></table>` : '<div class="empty">No recharges or spend yet.</div>'}</div></div>`;
+    $('#mform').onsubmit = async e => {
       e.preventDefault();
-      await api('/bank', { method: 'POST', body: { day: $('#b-day').value, type: $('#b-type').value, amount: $('#b-amt').value, category: $('#b-cat').value, note: $('#b-note').value } });
+      const day = $('#m-day').value, amount = $('#m-amt').value;
+      const twin = fund.days.find(d => d.recharged && Math.abs(d.recharged - amount) < 0.005 && d.day === day);
+      if (twin && !confirm(`${inr(twin.recharged)} is already entered on ${day}. Add another one?`)) return;
+      const r = await api('/bank/entry', { method: 'POST', body: { day, type: 'out', amount, category: 'Ads', note: 'Meta Ads Funds Added' } });
+      if (!r.ok) { $('#m-err').textContent = r.error; return; }
       render();
     };
-    el.querySelectorAll('button[data-id]').forEach(b => b.onclick = async () => { await api('/bank/' + b.dataset.id, { method: 'DELETE' }); render(); });
     $('#mf-match').onclick = async () => {
       const v = parseFloat($('#mf-actual').value); if (!Number.isFinite(v)) return alert('Type the number from Meta billing first.');
       await api('/settings', { method: 'PUT', body: { meta_opening_balance: (fund.opening + (v - fund.balance)).toFixed(2) } }); render();
     };
-    bindFilterBar(el, s => { bankSel = s; render(); });
   },
 
   async settings(el) {
@@ -1035,20 +1314,116 @@ const views = {
     $('#nodemo').onclick = async () => { await api('/demo', { method: 'DELETE' }); render(); };
   },
 
+  async emails(el) {
+    el.innerHTML = '<div class="card" style="margin-bottom:16px" id="mailcard"><div class="mut">Loading…</div></div><div class="card" id="maillist"></div>';
+    await mailCard();
+  },
+
   calculator(el) { el.innerHTML = '<iframe src="calculator.html" title="Profit calculator"></iframe>'; }
 };
+
+async function accountCard(note = '') {
+  const box = $('#acct'); if (!box) return;
+  const s = await api('/bank/account'), a = s.account, st = s.statement;
+  const gap = st ? st.balance - st.dashboard : 0;
+  box.innerHTML = `<h2>Account details and statement upload</h2>
+    <p style="margin:0 0 10px">${a.bank ? `<b>${esc(a.bank)}</b>${a.last4 ? ' ···· ' + esc(a.last4) : ''}<span class="mut">${[a.type, a.holder, a.ifsc].filter(Boolean).map(v => ' · ' + esc(v)).join('')}</span>` : '<span class="mut">No account details added yet.</span>'}</p>
+    <p style="margin:0 0 12px">${st ? `Statement balance on ${st.day}: <b>${inr(st.balance)}</b>. ${Math.abs(gap) < 1 ? '<span class="pos">The dashboard agrees.</span>' : `The dashboard shows ${inr(st.dashboard)} for that day, a gap of <b class="neg">${inr(Math.abs(gap))}</b>. <button id="bmatch">Match to statement</button>`}` : ''}</p>
+    <div class="form" style="margin:0 0 6px"><label>Upload statement, optional (CSV or Excel)<input type="file" id="bfile" accept=".csv,.xlsx,.xls,.txt"></label></div>
+    <div id="bprev"></div>${note ? `<p><b>${esc(note)}</b></p>` : ''}
+    <details style="margin-top:8px"><summary>${a.bank ? 'Edit' : 'Add'} account details</summary>
+      <div class="fields" style="margin:10px 0"><label>Bank name<input id="a-bank" value="${esc(a.bank || '')}"></label><label>Account holder<input id="a-holder" value="${esc(a.holder || '')}"></label>
+      <label>Account type<select id="a-type">${['Current', 'Savings'].map(t => `<option${a.type === t ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label>Account number, last 4 digits<input id="a-num" maxlength="4" inputmode="numeric" value="${esc(a.last4 || '')}"></label><label>IFSC<input id="a-ifsc" maxlength="11" value="${esc(a.ifsc || '')}"></label></div>
+      <button id="a-save">Save details</button></details>`;
+  const post = (path, body) => api('/bank/' + path, { method: 'POST', body });
+  $('#a-save').onclick = async () => {
+    const r = await post('account', { bank: $('#a-bank').value, holder: $('#a-holder').value, type: $('#a-type').value, number: $('#a-num').value, ifsc: $('#a-ifsc').value });
+    await accountCard(r.ok ? 'Saved.' : r.error);
+  };
+  if ($('#bmatch')) $('#bmatch').onclick = async () => { await post('match-balance', {}); render(); };
+  $('#bfile').onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    const prev = $('#bprev');
+    if (file.size > 8e6) { prev.innerHTML = '<p class="neg">The file is too large. Upload a shorter date range.</p>'; return; }
+    const data = await new Promise(done => { const fr = new FileReader(); fr.onload = () => done(String(fr.result).split(',')[1] || ''); fr.readAsDataURL(file); });
+    const r = await post('preview', { data });
+    if (!r.ok) { prev.innerHTML = `<p class="neg">${esc(r.error)}</p>`; return; }
+    const count = k => r.rows.filter(x => x.state === k).length, todo = count('new') + count('matched');
+    const STATE = { new: 'New', matched: 'Already entered, will be linked', imported: 'Already imported' };
+    prev.innerHTML = `<p>${count('new')} new, ${count('matched')} already entered, ${count('imported')} imported before. Check the categories, then save.</p>
+      <div class="scroll" style="max-height:420px"><table><thead><tr><th>Date</th><th>Details</th><th class="r">Amount</th><th>Category</th><th>Status</th></tr></thead><tbody>${r.rows.map(x =>
+        `<tr><td>${x.day}</td><td class="mut">${esc(x.note)}</td><td class="r ${x.type === 'in' ? 'pos' : 'neg'}">${x.type === 'in' ? '+' : '-'}${inr(x.amount)}</td><td>${x.state === 'new' ? `<select data-key="${x.key}">${s.categories.map(c => `<option${c === x.category ? ' selected' : ''}>${c}</option>`).join('')}</select>` : esc(x.category || '')}</td><td class="mut">${STATE[x.state]}</td></tr>`).join('')}</tbody></table></div>
+      <div class="form" style="margin:10px 0 0">${todo ? '<button class="primary" id="bsave">Save to dashboard</button>' : ''}<button id="bcancel">Cancel</button></div>`;
+    $('#bcancel').onclick = () => accountCard();
+    if ($('#bsave')) $('#bsave').onclick = async e2 => {
+      e2.target.disabled = true;
+      const categories = Object.fromEntries([...prev.querySelectorAll('select[data-key]')].map(x => [x.dataset.key, x.value]));
+      const out = await post('import', { data, categories });
+      if (!out.ok) { prev.innerHTML = `<p class="neg">${esc(out.error)}</p>`; return; }
+      await render(); await accountCard(`Saved: ${out.added} added, ${out.matched} linked, ${out.skipped} skipped.`);
+    };
+  };
+}
+
+async function mailCard(note = '') {
+  const box = $('#mailcard'); if (!box) return;
+  const m = await api('/mail');
+  const err = new URLSearchParams(location.hash.split('?')[1] || '').get('mail_error');
+  const post = async (path, body = {}, ok = '') => { const r = await api('/mail/' + path, { method: 'POST', body }); await mailCard(r.ok ? ok || (r.sent !== undefined ? `${r.sent} sent, ${r.failed} failed` : '') : r.error); };
+  const setup = `<details ${m.clientId ? '' : 'open'} style="margin:8px 0"><summary>One-time setup in Microsoft</summary>
+      <ol style="line-height:1.8;font-size:13px">
+        <li>Open <a href="https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade" target="_blank" rel="noopener">App registrations</a> and sign in with your store email.</li>
+        <li><b>New registration</b>. Name it <b>Wellora Profit Desk</b>, keep "this organizational directory only", then <b>Register</b>.</li>
+        <li><b>Authentication</b> &gt; Add a platform &gt; <b>Mobile and desktop applications</b>, add <code>${esc(m.redirectUri)}</code> and save.</li>
+        <li><b>API permissions</b> &gt; Add &gt; Microsoft Graph &gt; Delegated &gt; <b>Mail.Send</b>.</li>
+        <li>On <b>Overview</b>, copy the <b>Application (client) ID</b> and paste it below.</li>
+      </ol></details>
+    <div class="fields"><label>Application (client) ID<input id="mcid" value="${esc(m.clientId)}" autocomplete="off"></label><label>Tenant (your email domain)<input id="mten" value="${esc(m.tenant)}" autocomplete="off"></label></div>
+    <div class="form" style="margin:12px 0 0"><button id="msave">Save</button>${m.clientId ? '<a href="/auth/microsoft/start"><button class="primary" type="button">Connect Outlook</button></a>' : ''}</div>`;
+  const ready = `<div class="conn"><span class="dot ok"></span><b>Outlook</b><span class="mut">Sending from ${esc(m.address || 'your mailbox')}</span></div>
+    <div class="form" style="margin:12px 0"><label>Send a test to<input id="mto" type="email" value="${esc(m.address)}"></label><button id="mtest">Send test</button><a href="/api/mail/preview" target="_blank" rel="noopener">Preview email</a></div>
+    <p class="mut" style="font-size:13px;margin:0">The sender name comes from your Outlook mailbox. Change it in GoDaddy Email &amp; Office; a new name can take up to 24 hours to show.</p>
+    <div class="form" style="margin:12px 0"><button class="${m.auto ? '' : 'primary'}" id="mauto">${m.auto ? 'Turn off automatic emails' : 'Turn on automatic emails'}</button>
+      <span class="mut">${m.auto ? 'On: each new tracking number is emailed after the next sync.' : 'Off: nothing is sent to customers.'}</span></div>
+    <p class="mut" style="font-size:13px;margin:10px 0">${m.sent} sent${m.failed ? `, ${m.failed} failed` : ''}. ${m.waiting} shipped order${m.waiting === 1 ? ' has' : 's have'} not been emailed.</p>
+    <div class="form" style="margin:0">${m.waiting ? `<button id="mwait">Email these ${m.waiting} now</button>` : ''}<button id="moff">Disconnect Outlook</button></div>
+    ${m.lastError ? `<p class="mut" style="font-size:12px">Last problem (${esc(m.lastError.order_name)}): ${esc(m.lastError.error)}</p>` : ''}`;
+  box.innerHTML = `<h2>Tracking emails</h2><p class="mut" style="margin:0 0 8px;font-size:13px">Emails the customer their tracking number and a link to your tracking page. Your Mac must be on.</p>
+    ${m.connected ? ready : setup}${err && !m.connected ? `<p class="mut">${esc(err)}</p>` : ''}${note ? `<p><b>${esc(note)}</b></p>` : ''}`;
+  const rows = await api('/mail/list'), list = $('#maillist');
+  if (list) {
+    const LABEL = { waiting: 'Not sent', sending: 'Sending', sent: 'Sent', failed: 'Failed', unknown: 'Not confirmed' };
+    list.innerHTML = `<h2>Orders</h2>${rows.length ? `<div class="scroll"><table><thead><tr><th>Order</th><th>Customer</th><th>Email</th><th>Tracking number</th><th>Email status</th><th>Date</th></tr></thead><tbody>${rows.map(r =>
+      `<tr><td>${esc(r.name)}</td><td>${esc(r.customer)}</td><td>${esc(r.email)}</td><td>${esc(r.tracking_no)}</td><td title="${esc(r.error || '')}"><b>${LABEL[r.status] || esc(r.status)}</b></td><td>${r.at ? new Date(r.at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) : ''}</td></tr>`).join('')}</tbody></table></div>
+      <p class="mut" style="font-size:12px;margin:10px 0 0">For orders not sent, the date is when they shipped.</p>` : '<div class="empty">No shipped orders are waiting and nothing has been sent.</div>'}`;
+  }
+  if (m.connected) {
+    $('#mtest').onclick = () => post('test', { to: $('#mto').value }, 'Test sent. Check the inbox.');
+    $('#mauto').onclick = () => post('auto', { on: !m.auto });
+    $('#moff').onclick = () => post('disconnect');
+    if ($('#mwait')) $('#mwait').onclick = () => { if (confirm(`Send a tracking email to ${m.waiting} customers now?`)) post('waiting', { count: m.waiting }); };
+  } else $('#msave').onclick = () => post('app', { clientId: $('#mcid').value, tenant: $('#mten').value }, 'Saved. Now click Connect Outlook.');
+}
 
 async function render() {
   let tab = (location.hash.slice(1).split('?')[0] || 'overview');
   if (tab === 'ads') tab = 'meta';   // manual ad spend now lives at the bottom of Meta Ads
-  document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + tab));
-  const PAGES = { overview: ['Overview', 'Profit, sales, ads and cash at a glance'], orders: ['Orders', 'Every Shopify order with its status and profit'],
+  const GROUPS = [[['orders', 'All orders'], ['tracking', 'Tracking'], ['emails', 'Tracking emails'], ['risk', 'Confirm and risk check']], [['bank', 'Bank'], ['metaacct', 'Meta account'], ['supplier', 'Supplier']], [['settings', 'Settings'], ['calculator', 'Calculator']]];
+  const group = GROUPS.find(g => g.some(([t]) => t === tab));
+  const main = group ? group[0][0] : tab;
+  document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + main));
+  $('#subtabs').hidden = !group;
+  $('#subtabs').innerHTML = group ? group.map(([t, l]) => `<a href="#${t}" class="${t === tab ? 'on' : ''}">${l}</a>`).join('') : '';
+  const PAGES = { overview: ['Home', 'Are you making money, what to do today, and how each product is doing'], orders: ['Orders', 'Every Shopify order with its status and profit'],
     products: ['Products', 'Orders, returns, ad spend and profit for each product'],
-    tracking: ['Live tracking', 'Where every order is: placed, shipped by Dropship India, delivered or RTO'],
-    risk: ['Risk check', 'Spot suspicious orders before you ship them'], ads: ['Ad spend', 'Daily spend and manual ad entries'],
-    meta: ['Meta Ads', 'Performance from Ads Manager: reach, clicks, cost and returns'], supplier: ['Supplier', 'Wallet, outstanding balance and payouts from Dropship India'],
-    bank: ['Bank', 'Money in and out, Meta ad funds and supplier wallet'],
-    settings: ['Settings', 'Connections, cost assumptions and product costs'], calculator: ['Profit calculator', 'Work out profit from orders placed, delivered and returned'] };
+    tracking: ['Orders', 'Where every order is: placed, shipped by Dropship India, delivered or RTO'],
+    risk: ['Orders', 'Spot suspicious orders before you ship them'],
+    emails: ['Orders', 'Email customers their tracking number, and see who has had it'], ads: ['Ad spend', 'Daily spend and manual ad entries'],
+    meta: ['Ads', 'Performance from Ads Manager: reach, clicks, cost and returns'], supplier: ['Money', 'Orders, payouts and money owed by each supplier'],
+    bank: ['Money', 'Your bank balance and every payment in and out'],
+    metaacct: ['Money', 'Recharges, spend and balance left in your Meta ad account'],
+    settings: ['Settings', 'Connections, cost assumptions and product costs'], calculator: ['Settings', 'Work out profit from orders placed, delivered and returned'] };
   const pg = PAGES[tab] || PAGES.overview;
   $('#ptitle').textContent = pg[0]; $('#psub').textContent = pg[1];
   status = await api('/status');
@@ -1056,7 +1431,7 @@ async function render() {
   $('#syncnote').textContent = l ? 'Last sync ' + new Date(l).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : '';
   $('#range').style.display = ['ads'].includes(tab) ? '' : 'none';
   { // product selector: list from the Products tab; only the tabs that can be split by product show it
-    if (!window.__prodNames) { const g = await fetch('/api/products-tracker/config').catch(() => null); window.__prodNames = ((g && g.ok ? await g.json().catch(() => ({})) : {}).products || []).map(p => p.name); }
+    if (!window.__prodNames || Date.now() - (window.__prodAt || 0) > 30000) { window.__prodAt = Date.now(); const g = await fetch('/api/products-tracker/config').catch(() => null); window.__prodNames = ((g && g.ok ? await g.json().catch(() => ({})) : {}).products || []).map(p => p.name); }
     const names = window.__prodNames;
     const sel = $('#prod'); if (curProduct && !names.includes(curProduct)) curProduct = '';
     sel.innerHTML = '<option value="">All products</option>' + names.map(n => `<option value="${esc(n)}"${n === curProduct ? ' selected' : ''}>${esc(n)}</option>`).join('');
@@ -1064,7 +1439,7 @@ async function render() {
     const splits = ['overview', 'orders', 'tracking', 'risk', 'ads', 'meta'].includes(tab);
     sel.style.display = splits && names.length ? '' : 'none';
     if (curProduct && splits) $('#psub').textContent = 'Showing only ' + curProduct;
-    else if (curProduct && ['bank', 'supplier'].includes(tab)) $('#psub').textContent += ' (shared by all products)';
+    else if (curProduct && (tab === 'bank' || tab === 'metaacct')) $('#psub').textContent += ' (shared by all products)';
   }
   const stat = (id, ok, text) => { $('#dot-' + id).className = 'dot ' + (ok ? 'ok' : ''); $('#st-' + id).textContent = text; };
   stat('shopify', status.connections.shopify, status.connections.shopify ? 'Connected' : 'Not connected');
@@ -1076,10 +1451,15 @@ async function render() {
   view.querySelectorAll('.kpi .v').forEach(v => { if (!v.querySelector('.cur')) v.innerHTML = v.innerHTML.replace(/₹/g, '<span class="cur">₹</span>'); });
 }
 $('#range').onchange = render;
+$('#themebtn').onclick = () => {
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+  const next = dark ? 'light' : 'dark'; document.documentElement.dataset.theme = next; try { localStorage.setItem('pd_theme', next); } catch { /* ignore */ }
+};
+new MutationObserver(() => labelTables($('#view'))).observe($('#view'), { childList: true, subtree: true });
 $('#syncbtn').onclick = async e => { e.target.disabled = true; e.target.textContent = 'Syncing…'; await api('/sync', { method: 'POST' }); e.target.disabled = false; e.target.textContent = 'Sync now'; render(); };
 window.addEventListener('hashchange', render);
 render();
-setInterval(() => { if (!document.hidden && ['', '#overview'].includes(location.hash)) render(); }, 5 * 60 * 1000);
+setInterval(() => { if (!document.hidden && ['', '#overview'].includes(location.hash) && !document.querySelector('.tip:not([hidden])')) render(); }, 5 * 60 * 1000);
 setInterval(() => { if (!document.hidden && location.hash === '#tracking' && document.activeElement?.tagName !== 'INPUT') render(); }, 60 * 1000);
 </script>
 </body>

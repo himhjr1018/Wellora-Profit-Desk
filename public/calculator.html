@@ -6,19 +6,19 @@
 /* Layout: inputs on the left, sticky result panel on the right; stacks with results first on phones. */
 :root{
   --bg:#f4f6fb; --surface:#ffffff; --fg:#141a33; --muted:#667090; --line:#e4e7f1;
-  --accent:#3b4cca; --accent-fg:#ffffff; --field:#f6f7fc;
+  --accent:#2f7a5f; --accent-fg:#ffffff; --field:#f6f7fc;
   --good:#12805c; --good-bg:#e2f4ec; --bad:#c2352b; --bad-bg:#fbe9e7; --warn:#b4690e;
   --bar:#aab1c8;
   --display:'Plus Jakarta Sans','Inter',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0c0f1d; --surface:#141932; --fg:#e9ecf8; --muted:#9aa3c2; --line:#242b4a;
-  --accent:#8f9dff; --accent-fg:#0c0f1d; --field:#0e1226;
+  --accent:#6cc4a1; --accent-fg:#0c0f1d; --field:#0e1226;
   --good:#4cd3a0; --good-bg:#12332b; --bad:#ff8277; --bad-bg:#3a1b1a; --warn:#f0a95a; --bar:#4b5582;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0c0f1d; --surface:#141932; --fg:#e9ecf8; --muted:#9aa3c2; --line:#242b4a;
-  --accent:#8f9dff; --accent-fg:#0c0f1d; --field:#0e1226;
+  --accent:#6cc4a1; --accent-fg:#0c0f1d; --field:#0e1226;
   --good:#4cd3a0; --good-bg:#12332b; --bad:#ff8277; --bad-bg:#3a1b1a; --warn:#f0a95a; --bar:#4b5582;
   color-scheme:dark}
 *{box-sizing:border-box}
@@ -96,16 +96,16 @@ button:hover{border-color:var(--accent)}
         <h2>Product</h2>
         <div class="fields">
           <div class="f"><label for="price">Selling price (COD)</label>
-            <div class="in"><span class="u l">₹</span><input id="price" type="number" inputmode="decimal" min="0" value="599"></div></div>
+            <div class="in"><span class="u l">₹</span><input id="price" type="number" inputmode="decimal" min="0" value="1199"></div></div>
           <div class="f"><label for="pricep">Selling price (prepaid)</label>
-            <div class="in"><span class="u l">₹</span><input id="pricep" type="number" inputmode="decimal" min="0" value="549"></div></div>
+            <div class="in"><span class="u l">₹</span><input id="pricep" type="number" inputmode="decimal" min="0" value="1099"></div></div>
           <div class="f"><label for="cost">Supplier cost</label>
-            <div class="in"><span class="u l">₹</span><input id="cost" type="number" inputmode="decimal" min="0" value="350"></div></div>
+            <div class="in"><span class="u l">₹</span><input id="cost" type="number" inputmode="decimal" min="0" value="550"></div></div>
           <div class="f"><label for="gst">GST rate</label>
-            <div class="in pct"><input id="gst" type="number" inputmode="decimal" min="0" value="18"><span class="u r">%</span></div>
+            <div class="in pct"><input id="gst" type="number" inputmode="decimal" min="0" value="0"><span class="u r">%</span></div>
             <small>Set 0 if you are not GST registered.</small></div>
           <div class="f"><label for="pack">Packaging per order</label>
-            <div class="in"><span class="u l">₹</span><input id="pack" type="number" inputmode="decimal" min="0" value="15"></div></div>
+            <div class="in"><span class="u l">₹</span><input id="pack" type="number" inputmode="decimal" min="0" value="0"></div></div>
           <div class="f full"><label class="check"><input id="incl" type="checkbox" checked> Selling price already includes GST</label></div>
         </div>
       </section>
@@ -114,14 +114,15 @@ button:hover{border-color:var(--accent)}
         <h2>Shipping and payments</h2>
         <div class="fields">
           <div class="f"><label for="ship">Forward courier charge</label>
-            <div class="in"><span class="u l">₹</span><input id="ship" type="number" inputmode="decimal" min="0" value="70"></div></div>
+            <div class="in"><span class="u l">₹</span><input id="ship" type="number" inputmode="decimal" min="0" value="0"></div></div>
           <div class="f"><label for="rship">Return courier charge</label>
-            <div class="in"><span class="u l">₹</span><input id="rship" type="number" inputmode="decimal" min="0" value="70"></div>
+            <div class="in"><span class="u l">₹</span><input id="rship" type="number" inputmode="decimal" min="0" value="72"></div>
             <small>Charged by the courier on each RTO.</small></div>
           <div class="f"><label for="cod">COD share of orders</label>
-            <div class="in pct"><input id="cod" type="number" inputmode="decimal" min="0" max="100" value="70"><span class="u r">%</span></div></div>
-          <div class="f"><label for="codfee">COD fee per order</label>
-            <div class="in"><span class="u l">₹</span><input id="codfee" type="number" inputmode="decimal" min="0" value="30"></div></div>
+            <div class="in pct"><input id="cod" type="number" inputmode="decimal" min="0" max="100" value="90"><span class="u r">%</span></div></div>
+          <div class="f"><label for="codpct">COD fee</label>
+            <div class="in pct"><input id="codpct" type="number" inputmode="decimal" min="0" step="any" value="1"><span class="u r">%</span></div>
+            <small>Percentage of the COD price, on delivered orders.</small></div>
           <div class="f"><label for="gw">Gateway fee (prepaid)</label>
             <div class="in pct"><input id="gw" type="number" inputmode="decimal" min="0" value="2"><span class="u r">%</span></div>
             <small>Razorpay, Cashfree and similar charge about 2%.</small></div>
@@ -135,22 +136,22 @@ button:hover{border-color:var(--accent)}
         <h2>Orders and marketing</h2>
         <div class="fields">
           <div class="f"><label for="orders">Orders placed</label>
-            <div class="in plain"><input id="orders" type="number" inputmode="numeric" min="0" value="21"></div></div>
+            <div class="in plain"><input id="orders" type="number" inputmode="numeric" min="0" value="100"></div></div>
           <div class="f"><label for="delivered">Orders delivered</label>
-            <div class="in plain"><input id="delivered" type="number" inputmode="numeric" min="0" value="16"></div>
+            <div class="in plain"><input id="delivered" type="number" inputmode="numeric" min="0" value="40"></div>
             <small id="rtoline">The rest come back as RTO.</small></div>
           <div class="f"><label for="delivpct">Delivery rate</label>
-            <div class="in pct"><input id="delivpct" type="number" inputmode="decimal" min="0" max="100" step="any" value="76.2"><span class="u r">%</span></div>
+            <div class="in pct"><input id="delivpct" type="number" inputmode="decimal" min="0" max="100" step="any" value="40"><span class="u r">%</span></div>
             <small>Fill delivered or delivery rate. The other updates.</small></div>
           <div class="f"><label for="fixed">Fixed costs</label>
             <div class="in"><span class="u l">₹</span><input id="fixed" type="number" inputmode="decimal" min="0" value="0"></div>
             <small>Store plan, apps, staff, tools for this period.</small></div>
           <div class="f"><label for="adtotal">Total Meta ad spend</label>
-            <div class="in"><span class="u l">₹</span><input id="adtotal" type="number" inputmode="decimal" min="0" step="any" value="4200"></div>
+            <div class="in"><span class="u l">₹</span><input id="adtotal" type="number" inputmode="decimal" min="0" step="any" value="10169"></div>
             <small>As shown in Ads Manager, before GST.</small></div>
           <div class="f"><label for="ad">Ad cost per order placed</label>
-            <div class="in"><span class="u l">₹</span><input id="ad" type="number" inputmode="decimal" min="0" step="any" value="200"></div>
-            <small>Fill total spend or cost per order. The other updates.</small></div>
+            <div class="in"><span class="u l">₹</span><input id="ad" type="number" inputmode="decimal" min="0" step="any" value="101.69"></div>
+            <small id="adline">Fill total spend or cost per order. The other updates.</small></div>
           <div class="f"><label for="adgst">GST on ad spend</label>
             <div class="in pct"><input id="adgst" type="number" inputmode="decimal" min="0" value="18"><span class="u r">%</span></div>
             <small>Meta adds this on top. Use 0 if you claim it back.</small></div>
@@ -169,7 +170,7 @@ button:hover{border-color:var(--accent)}
         <div class="stat"><div class="k">Profit per order placed</div><div class="v" id="ppo">-</div></div>
         <div class="stat"><div class="k">Profit margin</div><div class="v" id="margin">-</div><div class="n">on delivered revenue</div></div>
         <div class="stat"><div class="k">Break-even ROAS</div><div class="v" id="roas">-</div><div class="n" id="roasn"></div></div>
-        <div class="stat"><div class="k">Max ad cost per order</div><div class="v" id="maxad">-</div><div class="n">before you lose money</div></div>
+        <div class="stat"><div class="k">Max ad cost per order</div><div class="v" id="maxad">-</div><div class="n" id="maxadn">before you lose money</div></div>
         <div class="stat"><div class="k">Break-even delivery rate</div><div class="v" id="berto">-</div><div class="n" id="bertn"></div></div>
         <div class="stat"><div class="k">Orders delivered</div><div class="v" id="deliv">-</div><div class="n" id="delivn"></div></div>
       </div>
@@ -191,7 +192,7 @@ const round = (v, d = 2) => String(Math.round(v * 10 ** d) / 10 ** d);
 
 // Two pairs of fields describe the same thing, so the one you did NOT edit last is filled in for you:
 //   delivered orders  <->  delivery rate %        total Meta ad spend  <->  ad cost per order placed
-let srcDel = 'count', srcAd = 'total';
+let srcDel = 'count', srcAd = 'per';
 
 function syncLinked() {
   const N = num('orders');
@@ -205,7 +206,7 @@ function calc() {
   syncLinked();
   const priceC = num('price'), priceP = num('pricep'), cost = num('cost'), gst = num('gst'), pack = num('pack');
   const ship = num('ship'), rship = num('rship');
-  const cod = Math.min(100, num('cod')) / 100, codfee = num('codfee');
+  const cod = Math.min(100, num('cod')) / 100, codpct = num('codpct') / 100;
   const gw = num('gw') / 100, plat = num('plat') / 100;
   const N = num('orders'), fixed = num('fixed');
   const D = Math.min(N, num('delivered')), R = N - D;                         // delivered and returned (RTO) orders
@@ -216,7 +217,7 @@ function calc() {
   const rev = $('incl').checked ? price * 100 / (100 + gst) : price;
 
   // One delivered order, before ads
-  const codCost = cod * codfee;
+  const codCost = cod * codpct * priceC;
   const gwCost = (1 - cod) * gw * priceP;   // gateway fee applies to prepaid orders only
   const platCost = plat * price;
   const d = rev - cost - ship - codCost - gwCost - platCost - pack;
@@ -243,6 +244,9 @@ function calc() {
   const maxAdTotal = D * d - R * L - fixed;
   const maxAdBase = maxAdTotal / (1 + num('adgst') / 100);
   $('maxad').textContent = maxAdBase > 0 && N ? inr(maxAdBase / N) : '₹0';
+  const g = 1 + num('adgst') / 100;
+  $('maxadn').textContent = maxAdBase > 0 && N ? `before GST (${inr(maxAdBase / N * g)} with GST)` : 'before you lose money';
+  $('adline').textContent = `Before GST. With GST this is ${inr(num('ad') * g, 2)} per order.`;
   const sales = N * price;
   if (maxAdBase > 0 && sales > 0) {
     $('roas').textContent = (sales / maxAdBase).toFixed(2) + 'x';
@@ -279,7 +283,7 @@ function calc() {
   $('rows').innerHTML = html;
 }
 
-const KEY = 'dropship-calc-v2';   // v2: orders placed and delivered replaced the RTO rate
+const KEY = 'dropship-calc-v3';   // v3: COD fee became a percentage
 const ids = [...document.querySelectorAll('input')].map(i => i.id);
 const save = () => { try { const o = { srcDel, srcAd }; ids.forEach(id => { const el = $(id); o[id] = el.type === 'checkbox' ? el.checked : el.value; }); localStorage.setItem(KEY, JSON.stringify(o)); } catch {} };
 const apply = o => { ids.forEach(id => { if (id in o) { const el = $(id); el.type === 'checkbox' ? (el.checked = !!o[id]) : (el.value = o[id]); } }); srcDel = o.srcDel || srcDel; srcAd = o.srcAd || srcAd; };
@@ -298,8 +302,8 @@ document.querySelectorAll('input').forEach(i => i.addEventListener('input', () =
     // First visit: start from the dashboard Settings when this page runs inside Wellora Profit Desk
     try {
       const s = await (await fetch('/api/settings')).json();
-      apply({ cost: s.default_cost, gst: s.gst, incl: s.price_incl_gst, pack: s.pack, ship: s.ship, rship: s.return_ship,
-              codfee: s.cod_fee, gw: s.gateway_pct, plat: s.platform_pct, fixed: s.fixed_monthly, adgst: s.ad_gst });
+      apply({ gst: s.gst, incl: s.price_incl_gst, pack: s.pack, ship: s.ship, rship: s.return_ship,
+              codpct: s.cod_fee_pct, gw: s.gateway_pct, plat: s.platform_pct, fixed: s.fixed_monthly, adgst: s.ad_gst });
     } catch {}
   }
   calc();

@@ -1,4 +1,5 @@
 import { db, istDay, daysAgo, todayIST } from './db.js';
+import { sendDue } from './mailer.js';
 
 const log = (source, ok, message) =>
   db.prepare('INSERT INTO sync_log(at, source, ok, message) VALUES(?,?,?,?)').run(new Date().toISOString(), source, ok ? 1 : 0, message);
@@ -41,7 +42,9 @@ export const metaRedirect = () => `http://localhost:${process.env.PORT || 3000}/
 
 export function metaAuthUrl(state) {
   const { id } = metaApp();
-  return `https://www.facebook.com/v21.0/dialog/oauth?client_id=${encodeURIComponent(id)}&redirect_uri=${encodeURIComponent(metaRedirect())}&scope=ads_read&state=${state}`;
+  // Facebook Login for Business apps can use a configuration (META_CONFIG_ID) instead of asking for the ads_read scope directly
+  const ask = process.env.META_CONFIG_ID ? `config_id=${encodeURIComponent(process.env.META_CONFIG_ID)}` : 'scope=ads_read';
+  return `https://www.facebook.com/v21.0/dialog/oauth?client_id=${encodeURIComponent(id)}&redirect_uri=${encodeURIComponent(metaRedirect())}&${ask}&state=${state}`;
 }
 
 // Exchange the login code for a long-lived (about 60 days) token and store it.
@@ -127,6 +130,13 @@ function mapOrder(o) {
   };
 }
 
+export async function shopifyOrder(id) {
+  const res = await fetch(`https://${shopifyStore()}/admin/api/2024-10/orders/${Number(id)}.json?fields=line_items,fulfillments`,
+    { headers: { 'X-Shopify-Access-Token': await shopifyToken() } });
+  if (!res.ok) throw new Error(`Shopify ${res.status}`);
+  return (await res.json()).order;
+}
+
 export async function syncShopify() {
   const store = shopifyStore();
   const token = await shopifyToken();
@@ -168,16 +178,22 @@ export async function syncMeta() {
   const t = metaToken();
   if (t.exp && t.exp < Date.now()) throw new Error('Meta login expired. Click "Connect Meta" in Settings to reconnect.');
   const range = JSON.stringify({ since: daysAgo(30), until: todayIST() });
-  let url = `https://graph.facebook.com/v21.0/act_${id}/insights?level=campaign&fields=campaign_name,spend&time_increment=1&limit=500`
+  let url = `https://graph.facebook.com/v21.0/act_${id}/insights?level=campaign&fields=campaign_name,spend,impressions,reach,inline_link_clicks,actions,action_values&time_increment=1&limit=500`
     + `&time_range=${encodeURIComponent(range)}&access_token=${encodeURIComponent(t.token)}`;
-  const up = db.prepare(`INSERT INTO ad_spend(day,campaign,spend,source) VALUES(?,?,?,'meta')
-    ON CONFLICT(day,campaign) DO UPDATE SET spend=excluded.spend, source='meta'`);
+  // Same metrics Ads Manager shows: link clicks, and purchases with their value (the "omni" figure Ads Manager uses, else the pixel purchase)
+  const up = db.prepare(`INSERT INTO ad_spend(day,campaign,spend,impressions,clicks,reach,purchases,purchase_value,source) VALUES(?,?,?,?,?,?,?,?,'meta')
+    ON CONFLICT(day,campaign) DO UPDATE SET spend=excluded.spend, impressions=excluded.impressions, clicks=excluded.clicks, reach=excluded.reach,
+      purchases=excluded.purchases, purchase_value=excluded.purchase_value, source='meta'`);
+  const pick = list => { if (!Array.isArray(list)) return 0; for (const t of ['omni_purchase', 'purchase', 'offsite_conversion.fb_pixel_purchase']) { const a = list.find(x => x.action_type === t); if (a) return parseFloat(a.value) || 0; } return 0; };
   let n = 0;
   while (url) {
     const res = await fetch(url);
     const body = await res.json();
     if (!res.ok) throw new Error(`Meta ${res.status}: ${body.error?.message || 'request failed'}`);
-    for (const r of body.data || []) { up.run(r.date_start, r.campaign_name, parseFloat(r.spend) || 0); n++; }
+    for (const r of body.data || []) {
+      up.run(r.date_start, r.campaign_name, parseFloat(r.spend) || 0, parseInt(r.impressions) || 0, parseInt(r.inline_link_clicks) || 0, parseInt(r.reach) || 0, pick(r.actions), pick(r.action_values));
+      n++;
+    }
     url = body.paging?.next || null;
   }
   return n;
@@ -195,6 +211,11 @@ export async function syncAll() {
       try { const n = await fn(); result[name] = `${n} rows`; log(name, true, `${n} rows`); }
       catch (e) { result[name] = 'error: ' + e.message; log(name, false, e.message); }
     }
+    // New tracking numbers have just arrived from Shopify, so email those customers (only if switched on)
+    try {
+      const m = await sendDue();
+      if (m.sent || m.failed) { result.email = `${m.sent} sent, ${m.failed} failed`; log('email', !m.failed, m.failed ? m.error : `${m.sent} sent`); }
+    } catch (e) { result.email = 'error: ' + e.message; log('email', false, e.message); }
   } finally { running = false; }
   return result;
 }

@@ -16,17 +16,19 @@ export function healthCheck() {
   checks.push(fresh('Shopify orders', shop, 1));
   checks.push(fresh('Dropship India orders', panel, 30));
   checks.push(fresh('Dropship India wallet', wallet, 30));
+  const ship = db.prepare('SELECT MAX(created) a FROM shipeaso_snapshots').get().a;
+  if (ship || db.prepare("SELECT COUNT(*) n FROM supplier_panel WHERE supplier = 'Shipeaso'").get().n) checks.push(fresh('Shipeaso orders and earnings', ship, 30));
   checks.push({ level: metaDay === todayIST() ? 'ok' : 'warn', title: 'Meta ad spend', detail: metaDay ? 'Latest day imported: ' + metaDay : 'No Meta data yet' });
 
   // 2. Dashboard status vs Dropship India status
-  const rows = db.prepare(`SELECT o.name, o.status, o.total, p.status ps FROM orders o LEFT JOIN supplier_panel p ON p.order_name = o.name`).all();
+  const rows = db.prepare(`SELECT o.name, o.status, o.total, p.status ps, COALESCE(p.supplier, 'Dropship India') sup FROM orders o LEFT JOIN supplier_panel p ON p.order_name = o.name`).all();
   const bad = rows.filter(o => (o.status === 'delivered' && o.ps && o.ps !== 'DELIVERED') || (o.status === 'rto' && o.ps && o.ps !== 'RTO'));
-  checks.push({ level: bad.length ? 'warn' : 'ok', title: 'Delivered and RTO match Dropship India',
-    detail: bad.length ? `${bad.length} order${bad.length === 1 ? ' is' : 's are'} marked differently here than in Dropship India` : 'Every delivered and RTO order agrees with the supplier panel',
-    items: bad.map(o => `${o.name}: here ${o.status}, supplier ${o.ps.replace(/_/g, ' ').toLowerCase()}`) });
+  checks.push({ level: bad.length ? 'warn' : 'ok', title: 'Delivered and RTO match the suppliers',
+    detail: bad.length ? `${bad.length} order${bad.length === 1 ? ' is' : 's are'} marked differently here than in Dropship India` : 'Every delivered and RTO order agrees with its supplier panel',
+    items: bad.map(o => `${o.name}: here ${o.status}, ${o.sup} ${o.ps.replace(/_/g, ' ').toLowerCase()}`) });
   const missing = rows.filter(o => !o.ps && o.status !== 'cancelled' && o.status !== 'new');
-  checks.push({ level: missing.length ? 'warn' : 'ok', title: 'Shipped orders known to Dropship India',
-    detail: missing.length ? `${missing.length} shipped order${missing.length === 1 ? ' is' : 's are'} not in the last panel read` : 'All shipped orders appear in the supplier panel',
+  checks.push({ level: missing.length ? 'warn' : 'ok', title: 'Shipped orders known to a supplier',
+    detail: missing.length ? `${missing.length} shipped order${missing.length === 1 ? ' is' : 's are'} not in the last panel read` : 'All shipped orders appear in a supplier panel',
     items: missing.map(o => o.name) });
 
   // 3. Supplier wallet vs the panel's own number

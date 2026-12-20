@@ -113,6 +113,8 @@ db.exec(`CREATE TABLE IF NOT EXISTS supplier_statements (
   orders INTEGER,
   created TEXT
 )`);
+// What each payout settled: delivered and RTO orders and the money for each
+for (const c of ['delivered_n INTEGER', 'rto_n INTEGER', 'cod_credit REAL', 'prepaid_cost REAL', 'rto_fees REAL', 'url TEXT']) { try { db.exec(`ALTER TABLE supplier_statements ADD COLUMN ${c}`); } catch { /* already there */ } }
 db.exec(`CREATE TABLE IF NOT EXISTS supplier_orders (
   order_name TEXT PRIMARY KEY,
   supplier_order_id TEXT, created_at TEXT, status_date TEXT, qty INTEGER, product TEXT, sku TEXT, status TEXT,
@@ -123,6 +125,15 @@ db.exec(`CREATE TABLE IF NOT EXISTS supplier_orders (
 db.exec(`CREATE TABLE IF NOT EXISTS supplier_panel (
   order_name TEXT PRIMARY KEY,   -- Shopify order name, e.g. #W1001045
   supplier_order_id TEXT, shopify_no TEXT, status TEXT, status_at TEXT, awb TEXT, risk TEXT, address TEXT, synced_at TEXT
+)`);
+try { db.exec("ALTER TABLE supplier_panel ADD COLUMN supplier TEXT DEFAULT 'Dropship India'"); } catch { /* already there */ }
+// Shipeaso: daily earnings rows from its Earnings page, and its balance numbers each time it is read
+db.exec(`CREATE TABLE IF NOT EXISTS shipeaso_earnings (
+  day TEXT PRIMARY KEY, delivered INTEGER, rtos INTEGER, add_back REAL, margin REAL, penalty REAL, open REAL,
+  payable REAL, running REAL, payment REAL, final REAL, synced_at TEXT
+)`);
+db.exec(`CREATE TABLE IF NOT EXISTS shipeaso_snapshots (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, balance_due REAL, paid REAL, payable REAL, est_hold REAL, created TEXT
 )`);
 // Wallet transactions as listed on the Dropship India Wallet page (recharges and daily payouts)
 db.exec(`CREATE TABLE IF NOT EXISTS supplier_wallet_txns (

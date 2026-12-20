@@ -11,7 +11,8 @@ export function saveGroups(j) {
   const products = (j.products || []).filter(p => p && p.name).map(p => ({
     name: String(p.name), titles: (p.titles || []).map(String).filter(Boolean), campaigns: (p.campaigns || []).map(String).filter(Boolean),
     cost: p.cost !== '' && p.cost !== null && p.cost !== undefined && Number.isFinite(Number(p.cost)) ? Number(p.cost) : null,
-    rto: p.rto !== '' && p.rto !== null && p.rto !== undefined && Number.isFinite(Number(p.rto)) ? Number(p.rto) : null }));
+    rto: p.rto !== '' && p.rto !== null && p.rto !== undefined && Number.isFinite(Number(p.rto)) ? Number(p.rto) : null,
+    supplier: p.supplier ? String(p.supplier) : null }));
   writeFileSync(FILE, JSON.stringify({ products }, null, 2));
 }
 
@@ -45,7 +46,7 @@ export function productTracker({ days = 30, from: fromOpt = '', to: toOpt = '' }
   }
   const rows = Object.values(by).filter(r => r.name !== 'Unassigned' || r.orders || r.adSpend).map(r => {
     const active = r.orders - r.cancelled, adTotal = r.adSpend + (s.ad_gst_claim ? 0 : r.adGst), settled = r.delivered + r.rto;
-    return { ...r, active, adTotal, rtoRate: settled ? r.rto / settled * 100 : null, cpa: active ? r.adSpend / active : null, roas: r.adSpend ? r.sales / r.adSpend : null,
+    return { ...r, active, adTotal, rtoRate: settled ? r.rto / settled * 100 : null, cpa: active && r.adSpend ? r.adSpend / active : null, roas: r.adSpend ? r.sales / r.adSpend : null,
       net: r.realised - adTotal, netIfDelivered: r.realised + r.expected - adTotal, titles: Object.entries(r.titles).map(([title, n]) => ({ title, orders: n })) };
   });
   const sum = f => rows.reduce((a, r) => a + r[f], 0);

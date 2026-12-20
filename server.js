@@ -8,11 +8,13 @@ import { randomBytes } from 'node:crypto';
 import { pincodeStatus } from './pincodes.js';
 import { listRisk, setConfirm, blockOrder, blocklist, riskByOrder } from './risk.js';
 import { buildXlsx } from './xlsx.js';
-import { importSupplierCsv, statements, supplierOrders, deleteStatement, importPanel, panelRows, importWallet, walletTxns } from './supplier.js';
+import { importSupplierCsv, statements, supplierOrders, deleteStatement, importPanel, panelRows, importWallet, walletTxns, supplierSummary, importStatementLinks, importShipeaso, shipeasoSummary, dropForeignPanelRows, syncWithdrawalsToBank } from './supplier.js';
 import { listTracking } from './tracking.js';
 import { productTracker, saveGroups } from './products.js';
 import { campaignWhere, loadGroups } from './scope.js';
 import { healthCheck } from './health.js';
+import { bankStatus, saveAccount, previewStatement, importStatement, matchBalance, ledger, saveEntry, checkBalance } from './bank.js';
+import { mailStatus, saveMailApp, mailAuthUrl, mailFinishAuth, mailDisconnect, setMailAuto, sendWaiting, sendTest, sendDue, previewEmail, mailList } from './mailer.js';
 
 let metaState = null; // one-time value that ties the Meta login back to this app
 
@@ -118,7 +120,14 @@ async function api(req, res, url) {
     const metaSpend = db.prepare("SELECT COALESCE(SUM(spend),0) a FROM ad_spend WHERE COALESCE(source,'') != 'manual'").get().a;
     const recent = db.prepare("SELECT COALESCE(SUM(spend),0) a FROM ad_spend WHERE COALESCE(source,'') != 'manual' AND day >= ?").get(daysAgo(6)).a;
     const used = metaSpend * mul, balance = s.meta_opening_balance + rec.total - used, perDay = recent * mul / 7;
-    return send(res, 200, { opening: s.meta_opening_balance, recharged: rec.total, recharges: rec.n, lastRecharge: rec.last, used, balance, perDay,
+    // Day by day: recharges add to the Meta balance, each day's spend plus GST comes off it
+    const byDay = new Map(), day = d => byDay.get(d) || byDay.set(d, { day: d, recharged: 0, spend: 0 }).get(d);
+    for (const r of db.prepare("SELECT day, SUM(amount) a FROM bank_txns WHERE type='out' AND category='Ads' GROUP BY day").all()) day(r.day).recharged = r.a;
+    for (const r of db.prepare("SELECT day, SUM(spend) a FROM ad_spend WHERE COALESCE(source,'') != 'manual' GROUP BY day").all()) day(r.day).spend = r.a * mul;
+    let run = s.meta_opening_balance;
+    const days = [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day)).filter(d => d.recharged || d.spend)
+      .map(d => ({ ...d, balance: (run += d.recharged - d.spend) })).reverse();
+    return send(res, 200, { days, opening: s.meta_opening_balance, recharged: rec.total, recharges: rec.n, lastRecharge: rec.last, used, balance, perDay,
       daysLeft: perDay > 0 ? Math.max(0, balance) / perDay : null, gst: s.ad_gst });
   }
 
@@ -172,6 +181,10 @@ async function api(req, res, url) {
   }
   if (p === '/api/supplier/wallet-txns' && m === 'GET') return send(res, 200, walletTxns());
   if (p === '/api/supplier/panel' && m === 'GET') return send(res, 200, panelRows());
+  if (p === '/api/shipeaso/sync' && m === 'POST') { try { return send(res, 200, { ok: true, ...importShipeaso(await readBody(req)) }); } catch (e) { return send(res, 400, { ok: false, error: e.message }); } }
+  if (p === '/api/shipeaso/summary' && m === 'GET') return send(res, 200, shipeasoSummary({ days: num(q.get('days') ?? 0), from: q.get('from') || '', to: q.get('to') || '', product: q.get('product') || '' }));
+  if (p === '/api/supplier/statement-links' && m === 'POST') { const b = await readBody(req); return send(res, 200, await importStatementLinks(b.links)); }
+  if (p === '/api/supplier/summary' && m === 'GET') return send(res, 200, supplierSummary({ days: num(q.get('days') ?? 0), from: q.get('from') || '', to: q.get('to') || '', product: q.get('product') || '' }));
   if (p === '/api/supplier/statements' && m === 'GET') return send(res, 200, statements());
   if (p === '/api/supplier/orders' && m === 'GET') return send(res, 200, supplierOrders());
   if ((mm = p.match(/^\/api\/supplier\/statements\/(\d+)$/)) && m === 'DELETE') { deleteStatement(Number(mm[1])); return send(res, 200, { ok: true }); }
@@ -220,7 +233,7 @@ async function api(req, res, url) {
     const gst = getSettings().ad_gst;
     const withGst = r => { r.gst_amount = (r.spend || 0) * gst / 100; r.total_cost = (r.spend || 0) + r.gst_amount; return r; };
     withGst(total); campaigns.forEach(withGst); daily.forEach(withGst);
-    return send(res, 200, { from, to, gst, gstClaim: getSettings().ad_gst_claim === 1, total, campaigns, daily, blended: { sales: k.sales, orders: k.placed, roas: k.roas, cpa: k.cpa } });
+    return send(res, 200, { from, to, gst, gstClaim: getSettings().ad_gst_claim === 1, total, campaigns, daily, blended: { sales: k.sales, orders: k.placed, roas: k.roas, cpa: k.cpa, delivered: k.delivered, rto: k.rto, profitPerDelivered: k.avgDelivered, rtoLoss: k.rtoLoss } });
   }
   if (p === '/api/ads/import' && m === 'POST') {
     const { rows } = await readBody(req);
@@ -247,6 +260,28 @@ async function api(req, res, url) {
     return send(res, 200, { ok: true });
   }
 
+  // ---- Bank account details and statement upload ----
+  if (p.startsWith('/api/bank/') && !/^\/api\/bank\/\d+$/.test(p)) {
+    const local = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host || '');
+    if (!local || (m !== 'GET' && !String(req.headers['content-type'] || '').startsWith('application/json'))) return send(res, 403, { error: 'not allowed' });
+    if (p === '/api/bank/account' && m === 'GET') return send(res, 200, bankStatus());
+    if (p === '/api/bank/ledger' && m === 'GET') {
+      const d = num(q.get('days') ?? 30);
+      return send(res, 200, ledger({ from: q.get('from') || (d > 0 ? daysAgo(d - 1) : '0000-00-00'), to: q.get('to') || '9999-12-31' }));
+    }
+    if (m !== 'POST') return send(res, 404, { error: 'not found' });
+    const b = await readBody(req);
+    try {
+      if (p === '/api/bank/entry') saveEntry(b);
+      else if (p === '/api/bank/check') checkBalance({ ...b, day: todayIST() });
+      else if (p === '/api/bank/account') saveAccount(b);
+      else if (p === '/api/bank/preview') return send(res, 200, { ok: true, ...previewStatement(b.data) });
+      else if (p === '/api/bank/import') return send(res, 200, { ok: true, ...importStatement(b.data, b.categories) });
+      else if (p === '/api/bank/match-balance') matchBalance();
+      else return send(res, 404, { error: 'not found' });
+      return send(res, 200, { ok: true });
+    } catch (e) { return send(res, 400, { ok: false, error: e.message }); }
+  }
   if (p === '/api/bank' && m === 'GET') {
     const days = num(q.get('days') ?? 30);
     const ok = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
@@ -318,6 +353,30 @@ async function api(req, res, url) {
     db.prepare('DELETE FROM blocklist WHERE id=?').run(Number(mm[1]));
     return send(res, 200, { ok: true });
   }
+  // ---- Tracking emails (Outlook) ----
+  if (p.startsWith('/api/mail')) {
+    // These can send mail, so only this dashboard may call them: a JSON request made to localhost itself
+    const local = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host || '');
+    if (!local || (m !== 'GET' && !String(req.headers['content-type'] || '').startsWith('application/json'))) return send(res, 403, { error: 'not allowed' });
+    if (p === '/api/mail' && m === 'GET') return send(res, 200, mailStatus());
+    if (p === '/api/mail/list' && m === 'GET') return send(res, 200, mailList());
+    if (p === '/api/mail/preview' && m === 'GET') {
+      const e = await previewEmail();
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e.subject}</title><body style="margin:0">${e.html}`);
+    }
+    if (m !== 'POST') return send(res, 404, { error: 'not found' });
+    const b = await readBody(req);
+    try {
+      if (p === '/api/mail/app') saveMailApp(b.clientId, b.tenant);
+      else if (p === '/api/mail/disconnect') mailDisconnect();
+      else if (p === '/api/mail/test') await sendTest(b.to);
+      else if (p === '/api/mail/auto') { setMailAuto(!!b.on); if (b.on) await sendDue(); }
+      else if (p === '/api/mail/waiting') return send(res, 200, { ok: true, ...await sendWaiting(b.count) });
+      else return send(res, 404, { error: 'not found' });
+      return send(res, 200, { ok: true });
+    } catch (e) { return send(res, 400, { ok: false, error: e.message }); }
+  }
   if (p === '/api/pincode-status') return send(res, 200, pincodeStatus());
   if (p === '/api/status') return send(res, 200, { connections: connections(), meta: { ...metaStatus(), redirectUri: metaRedirect() }, syncs: lastSyncs(), syncMinutes: SYNC_MIN });
   if (p === '/api/sync' && m === 'POST') return send(res, 200, await syncAll());
@@ -334,6 +393,19 @@ const server = http.createServer(async (req, res) => {
       if (!(metaApp().id && metaApp().secret)) { res.writeHead(302, { Location: '/#settings' }); return res.end(); }
       metaState = randomBytes(16).toString('hex');
       res.writeHead(302, { Location: metaAuthUrl(metaState) });
+      return res.end();
+    }
+    if (url.pathname === '/auth/microsoft/start') {
+      res.writeHead(302, { Location: mailAuthUrl() || '/#emails' });
+      return res.end();
+    }
+    if (url.pathname === '/auth/microsoft/callback') {
+      let msg = '';
+      try {
+        if (url.searchParams.get('error')) throw new Error(url.searchParams.get('error_description') || 'Sign-in was cancelled.');
+        await mailFinishAuth(url.searchParams.get('code'), url.searchParams.get('state'));
+      } catch (e) { msg = e.message.split('\r\n')[0]; }
+      res.writeHead(302, { Location: '/#emails' + (msg ? '?mail_error=' + encodeURIComponent(msg) : '') });
       return res.end();
     }
     if (url.pathname === '/auth/meta/callback') {
@@ -365,6 +437,7 @@ server.listen(PORT, '127.0.0.1', () => {
   console.log(`Wellora Profit Desk running at http://localhost:${PORT}`);
   const c = connections();
   console.log(`Shopify: ${c.shopify ? 'connected' : 'not connected'} | Meta Ads: ${c.meta ? 'connected' : 'not connected'} | auto-sync every ${SYNC_MIN} min`);
+  try { const n = dropForeignPanelRows(); if (n) console.log(`Removed ${n} Dropship India panel rows that belong to another supplier`); syncWithdrawalsToBank(); } catch (e) { console.error(e.message); }
   setTimeout(() => { try { riskByOrder(); } catch { /* warm the pincode list so the Risk tab opens fast */ } }, 3000);
   syncAll();
   setInterval(syncAll, SYNC_MIN * 60 * 1000);
